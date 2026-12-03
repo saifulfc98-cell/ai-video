@@ -1,7 +1,9 @@
-"""Buang salji dari video: python3 desnow_video.py in.mp4 out.mp4 [sehingga_saat]"""
+"""Buang salji dari video: python3 desnow_video.py in.mp4 out.mp4 [sehingga_saat] [agresif]"""
 import subprocess, sys, numpy as np
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from desnow import desnow
+if len(sys.argv) > 4 and sys.argv[4] == 'agresif':
+    from desnow2 import desnow
 src, dst = sys.argv[1], sys.argv[2]
 end = sys.argv[3] if len(sys.argv) > 3 else None
 W, H = 1080, 1920
