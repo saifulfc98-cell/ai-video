@@ -4,6 +4,7 @@
 
 Final: [`output/snek-rak-kedai-final-web.mp4`](output/snek-rak-kedai-final-web.mp4) (1080×1920, x264 CRF 20). Master bitrate penuh (~25 Mbps, 102 MB) tidak di-commit; render semula dengan arahan di bawah.
 Preview draf: [`preview/PREVIEW-draf-v1.mp4`](preview/PREVIEW-draf-v1.mp4)
+Caption & hashtag: [`caption-tiktok.md`](caption-tiktok.md)
 
 ## 1. Transcript audio asal (klip 1000034888, satu-satunya klip bersuara)
 
