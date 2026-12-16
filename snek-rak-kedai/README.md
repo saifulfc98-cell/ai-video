@@ -1,8 +1,9 @@
 # Snek Rak Kedai – "Jangan singgah rak ni kalau tengah DIET!" (HyperFrames)
 
-9:16 · 1080×1920 · 30 fps · **31.7 s** · status: **PREVIEW (draf) – belum render final**
+9:16 · 1080×1920 · 30 fps · **31.7 s** · status: **FINAL**
 
-Preview: [`preview/PREVIEW-draf-v1.mp4`](preview/PREVIEW-draf-v1.mp4) (720p, kualiti draf)
+Final: [`output/snek-rak-kedai-final-web.mp4`](output/snek-rak-kedai-final-web.mp4) (1080×1920, x264 CRF 20). Master bitrate penuh (~25 Mbps, 102 MB) tidak di-commit; render semula dengan arahan di bawah.
+Preview draf: [`preview/PREVIEW-draf-v1.mp4`](preview/PREVIEW-draf-v1.mp4)
 
 ## 1. Transcript audio asal (klip 1000034888, satu-satunya klip bersuara)
 
