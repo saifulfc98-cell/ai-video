@@ -1,0 +1,36 @@
+<template>
+  <style>
+      #root { position: absolute; inset: 0; font-family: 'Poppins', sans-serif; }
+      .yellow { color: #FFD100; }
+
+      #ec-dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.7) 100%); }
+      #ec-t { position: absolute; top: 330px; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      #ec-l1 { font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1; color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; }
+      #ec-l2 { font-family: 'Archivo Black', sans-serif; font-size: 62px; line-height: 1; color: #111; background: #FFD100;
+               padding: 10px 34px 18px; border-radius: 18px; box-shadow: 0 12px 0 #111; transform: rotate(-2deg); }
+      #ec-grid { position: absolute; top: 700px; left: 130px; width: 640px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+      .ec-n { width: 112px; height: 100px; border-radius: 20px; background: #fff; box-shadow: 0 8px 0 #111;
+              display: flex; align-items: center; justify-content: center;
+              font-family: 'Archivo Black', sans-serif; font-size: 50px; color: #E1251B; }
+      #ec-cta { position: absolute; top: 1010px; left: 120px; width: 660px; display: flex; justify-content: center; }
+      #ec-cta span { font-weight: 800; font-size: 44px; color: #fff; background: #E1251B; padding: 14px 44px; border-radius: 70px; box-shadow: 0 8px 0 #111; }
+
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-dim"></div>
+    <div id="ec-t"><div id="ec-l1">MANA SATU</div><div id="ec-l2">KORANG NAK TRY?</div></div>
+    <div id="ec-grid"><div id="ec-n1" class="ec-n">01</div><div id="ec-n2" class="ec-n">02</div><div id="ec-n3" class="ec-n">03</div><div id="ec-n4" class="ec-n">04</div><div id="ec-n5" class="ec-n">05</div><div id="ec-n6" class="ec-n">06</div><div id="ec-n7" class="ec-n">07</div><div id="ec-n8" class="ec-n">08</div><div id="ec-n9" class="ec-n">09</div><div id="ec-n10" class="ec-n">10</div></div>
+    <div id="ec-cta"><span id="ec-cta-t">Komen nombor dia &#8595;</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-dim", {opacity: 0}, {opacity: 1, duration: 0.3, ease: "power2.out"}, 0);
+    tl.fromTo("#ec-l1", {scale: 1.6, opacity: 0}, {scale: 1, opacity: 1, duration: 0.4, ease: "expo.out"}, 0.0);
+    tl.fromTo("#ec-l2", {scale: 0.4, opacity: 0, rotation: -12}, {scale: 1, opacity: 1, rotation: -2, duration: 0.45, ease: "back.out(1.7)"}, 0.18);
+    for (let i = 1; i <= 10; i++) {
+      tl.fromTo("#ec-n" + i, {y: 60, opacity: 0}, {y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)"}, 0.45 + i * 0.06);
+    }
+    tl.fromTo("#ec-cta-t", {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)"}, 1.25);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

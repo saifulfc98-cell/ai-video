@@ -1,0 +1,121 @@
+<template>
+  <style>
+      #root { position: absolute; inset: 0; font-family: 'Poppins', sans-serif; }
+      .yellow { color: #FFD100; }
+
+      .lb { position: absolute; left: 124px; top: 1020px; width: 650px; display: flex; align-items: center; gap: 22px; }
+      .lb-num { flex: none; min-width: 128px; height: 128px; padding: 0 16px; display: flex; align-items: center; justify-content: center;
+                background: #FFD100; border-radius: 26px; box-shadow: 0 10px 0 #111; transform: rotate(-5deg);
+                font-family: 'Archivo Black', sans-serif; font-size: 64px; color: #E1251B; -webkit-text-stroke: 3px #111; paint-order: stroke fill; }
+      .lb-num.bonus { font-size: 36px; color: #fff; background: #E1251B; }
+      .lb-card { background: #fff; border-radius: 22px; padding: 14px 24px 16px; box-shadow: 0 10px 0 #111; max-width: 490px; }
+      .lb-name { font-family: 'Archivo Black', sans-serif; font-size: 42px; line-height: 1.04; color: #111; }
+      .lb-sub { font-weight: 700; font-size: 28px; color: #E1251B; margin-top: 4px; }
+
+  </style>
+  <div id="root" data-composition-id="labels" data-width="1080" data-height="1920">
+    <div id="lb1" class="clip lb" data-start="0.0" data-duration="1.8">
+      <div id="lb1-num" class="lb-num">01</div>
+      <div id="lb1-card" class="lb-card"><div id="lb1-name" class="lb-name">Big Bottle Popcorn</div><div id="lb1-sub" class="lb-sub">Caramel &amp; Coklat</div></div>
+    </div>
+    <div id="lb2" class="clip lb" data-start="1.8" data-duration="6.8">
+      <div id="lb2-num" class="lb-num">02</div>
+      <div id="lb2-card" class="lb-card"><div id="lb2-name" class="lb-name">Dubai Chewy Cookie</div><div id="lb2-sub" class="lb-sub">Pistachio Kunafa</div></div>
+    </div>
+    <div id="lb3" class="clip lb" data-start="8.6" data-duration="2.5">
+      <div id="lb3-num" class="lb-num">03</div>
+      <div id="lb3-card" class="lb-card"><div id="lb3-name" class="lb-name">Popiah Simpul</div><div id="lb3-sub" class="lb-sub">Abah Bob</div></div>
+    </div>
+    <div id="lb4" class="clip lb" data-start="11.1" data-duration="2.0">
+      <div id="lb4-num" class="lb-num">04</div>
+      <div id="lb4-card" class="lb-card"><div id="lb4-name" class="lb-name">Banana Chips</div><div id="lb4-sub" class="lb-sub">Salted Egg</div></div>
+    </div>
+    <div id="lb5" class="clip lb" data-start="13.1" data-duration="1.6">
+      <div id="lb5-num" class="lb-num">05</div>
+      <div id="lb5-card" class="lb-card"><div id="lb5-name" class="lb-name">Banana Chips</div><div id="lb5-sub" class="lb-sub">Golden Salted Caramel</div></div>
+    </div>
+    <div id="lb6" class="clip lb" data-start="14.7" data-duration="1.8">
+      <div id="lb6-num" class="lb-num">06</div>
+      <div id="lb6-card" class="lb-card"><div id="lb6-name" class="lb-name">Seaweed Chips</div><div id="lb6-sub" class="lb-sub">Rumpai Laut</div></div>
+    </div>
+    <div id="lb7" class="clip lb" data-start="16.5" data-duration="1.8">
+      <div id="lb7-num" class="lb-num">07</div>
+      <div id="lb7-card" class="lb-card"><div id="lb7-name" class="lb-name">Tempe Chips</div><div id="lb7-sub" class="lb-sub">Soybean</div></div>
+    </div>
+    <div id="lb8" class="clip lb" data-start="18.3" data-duration="1.8">
+      <div id="lb8-num" class="lb-num">08</div>
+      <div id="lb8-card" class="lb-card"><div id="lb8-name" class="lb-name">Kerepek Pisang</div><div id="lb8-sub" class="lb-sub">Pisang Tanduk</div></div>
+    </div>
+    <div id="lb9" class="clip lb" data-start="20.1" data-duration="1.8">
+      <div id="lb9-num" class="lb-num">09</div>
+      <div id="lb9-card" class="lb-card"><div id="lb9-name" class="lb-name">Rempeyek</div><div id="lb9-sub" class="lb-sub">Rangup berkacang</div></div>
+    </div>
+    <div id="lb10" class="clip lb" data-start="21.9" data-duration="1.8">
+      <div id="lb10-num" class="lb-num">10</div>
+      <div id="lb10-card" class="lb-card"><div id="lb10-name" class="lb-name">Popia Nestum</div><div id="lb10-sub" class="lb-sub">Horlicks</div></div>
+    </div>
+    <div id="lb11" class="clip lb" data-start="23.7" data-duration="2.0">
+      <div id="lb11-num" class="lb-num bonus">BONUS</div>
+      <div id="lb11-card" class="lb-card"><div id="lb11-name" class="lb-name">Sambal Padang</div><div id="lb11-sub" class="lb-sub">Untuk geng pedas</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#lb1-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 0.02);
+    tl.fromTo("#lb1-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 0.12);
+    tl.fromTo("#lb1-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 0.18);
+    tl.fromTo("#lb1-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 0.26);
+    tl.to(["#lb1-num", "#lb1-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 1.63);
+    tl.fromTo("#lb2-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 1.82);
+    tl.fromTo("#lb2-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 1.92);
+    tl.fromTo("#lb2-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 1.98);
+    tl.fromTo("#lb2-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 2.06);
+    tl.to(["#lb2-num", "#lb2-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 8.43);
+    tl.fromTo("#lb3-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 8.62);
+    tl.fromTo("#lb3-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 8.719999999999999);
+    tl.fromTo("#lb3-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 8.78);
+    tl.fromTo("#lb3-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 8.86);
+    tl.to(["#lb3-num", "#lb3-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 10.93);
+    tl.fromTo("#lb4-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 11.12);
+    tl.fromTo("#lb4-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 11.219999999999999);
+    tl.fromTo("#lb4-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 11.28);
+    tl.fromTo("#lb4-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 11.36);
+    tl.to(["#lb4-num", "#lb4-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 12.93);
+    tl.fromTo("#lb5-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 13.12);
+    tl.fromTo("#lb5-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 13.219999999999999);
+    tl.fromTo("#lb5-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 13.28);
+    tl.fromTo("#lb5-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 13.36);
+    tl.to(["#lb5-num", "#lb5-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 14.53);
+    tl.fromTo("#lb6-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 14.719999999999999);
+    tl.fromTo("#lb6-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 14.819999999999999);
+    tl.fromTo("#lb6-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 14.879999999999999);
+    tl.fromTo("#lb6-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 14.959999999999999);
+    tl.to(["#lb6-num", "#lb6-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 16.33);
+    tl.fromTo("#lb7-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 16.52);
+    tl.fromTo("#lb7-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 16.62);
+    tl.fromTo("#lb7-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 16.68);
+    tl.fromTo("#lb7-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 16.76);
+    tl.to(["#lb7-num", "#lb7-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 18.13);
+    tl.fromTo("#lb8-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 18.32);
+    tl.fromTo("#lb8-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 18.42);
+    tl.fromTo("#lb8-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 18.48);
+    tl.fromTo("#lb8-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 18.560000000000002);
+    tl.to(["#lb8-num", "#lb8-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 19.93);
+    tl.fromTo("#lb9-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 20.12);
+    tl.fromTo("#lb9-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 20.220000000000002);
+    tl.fromTo("#lb9-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 20.28);
+    tl.fromTo("#lb9-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 20.360000000000003);
+    tl.to(["#lb9-num", "#lb9-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 21.73);
+    tl.fromTo("#lb10-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 21.919999999999998);
+    tl.fromTo("#lb10-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 22.02);
+    tl.fromTo("#lb10-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 22.08);
+    tl.fromTo("#lb10-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 22.16);
+    tl.to(["#lb10-num", "#lb10-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 23.53);
+    tl.fromTo("#lb11-num", {scale: 0, rotation: -40}, {scale: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)"}, 23.72);
+    tl.fromTo("#lb11-card", {clipPath: "inset(0 100% 0 0 round 22px)"}, {clipPath: "inset(0 0% 0 0 round 22px)", duration: 0.32, ease: "expo.out"}, 23.82);
+    tl.fromTo("#lb11-name", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 23.88);
+    tl.fromTo("#lb11-sub", {opacity: 0, filter: "blur(6px)"}, {opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out"}, 23.96);
+    tl.to(["#lb11-num", "#lb11-card"], {opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in"}, 25.53);
+    window.__timelines["labels"] = tl;
+  </script>
+</template>
