@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ec-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 70%); opacity: 0; }
+    #ec-text { position: absolute; left: 0; top: 380px; width: 1080px; text-align: center;
+      font-family: "Inter", sans-serif; font-weight: 900; color: #fff; }
+    .ec-line { display: block; font-size: 76px; line-height: 1.12; letter-spacing: -0.02em;
+      text-shadow: 0 5px 20px rgba(0,0,0,.5); opacity: 0; }
+    #ec-l2 { color: var(--yellow, #fbce07); }
+    #ec-heart { display: block; margin-top: 18px; font-size: 110px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-scrim"></div>
+    <div id="ec-text" data-layout-allow-overlap>
+      <span id="ec-l1" class="ec-line">Kongsi rezeki,</span>
+      <span id="ec-l2" class="ec-line">kongsi senyuman</span>
+      <span id="ec-heart">❤️</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-scrim", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#ec-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.15);
+    tl.fromTo("#ec-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.45);
+    tl.fromTo("#ec-heart", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 0.45);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

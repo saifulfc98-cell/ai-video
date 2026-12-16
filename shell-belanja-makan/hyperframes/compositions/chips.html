@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .chip { position: absolute; left: 120px; top: 330px; max-width: 760px;
+      font-family: "Inter", sans-serif; font-weight: 900; color: #fff; opacity: 0; }
+    .chip-in { display: inline-block; background: var(--red, #dd1d21); padding: 14px 28px 18px 26px;
+      border-radius: 16px; font-size: 58px; line-height: 1.1; letter-spacing: -0.02em;
+      border-left: 14px solid var(--yellow, #fbce07); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .chip-sub { display: table; margin-top: 10px; padding: 6px 18px 10px; border-radius: 12px;
+      background: rgba(0,0,0,.72); font-size: 40px; font-weight: 700; color: var(--yellow, #fbce07); }
+  </style>
+  <div id="root" data-composition-id="chips" data-width="1080" data-height="1920">
+    <!-- times are local: chips start at 2.9 s in the film -->
+    <div id="c1" class="chip"><span class="chip-in">Staff Shell 😎</span><span class="chip-sub">mode: model runway</span></div>
+    <div id="c2" class="chip"><span class="chip-in">Misi hari ni 🎯</span></div>
+    <div id="c3" class="chip"><span class="chip-in">Hantar terus ke pam ⛽</span></div>
+    <div id="c4" class="chip"><span class="chip-in">Sampai tangan 🙌</span></div>
+    <div id="c5" class="chip"><span class="chip-in">Rider pun dapat 🛵</span></div>
+    <div id="c6" class="chip"><span class="chip-in">Semua orang dapat 😄</span></div>
+    <div id="c7" class="chip"><span class="chip-in">Staff happy,</span><span class="chip-sub">customer pun happy ❤️</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const off = 2.9;
+    // [id, film-time in, film-time out]
+    const chips = [
+      ["#c1", 3.0, 4.45], ["#c2", 4.6, 6.45], ["#c3", 6.7, 8.95], ["#c4", 9.1, 10.4],
+      ["#c5", 12.6, 14.95], ["#c6", 15.1, 17.4], ["#c7", 19.6, 21.95]
+    ];
+    chips.forEach(([id, a, b], i) => {
+      const t0 = a - off, t1 = b - off;
+      const fromX = i % 2 ? 60 : -60;
+      tl.fromTo(id, { opacity: 0, x: fromX, filter: "blur(10px)" },
+        { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, t0);
+      tl.to(id, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, t1 - 0.16);
+      tl.set(id, { opacity: 0 }, t1);
+    });
+    window.__timelines["chips"] = tl;
+  </script>
+</template>

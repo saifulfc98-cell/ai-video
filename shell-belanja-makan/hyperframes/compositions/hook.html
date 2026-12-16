@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hook-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 900px;
+      background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,0) 100%); }
+    #hook-text { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center;
+      font-family: "Inter", sans-serif; font-weight: 900; color: #fff; letter-spacing: -0.02em;
+      text-shadow: 0 4px 18px rgba(0,0,0,.45); }
+    .hook-line { display: block; font-size: 70px; line-height: 1.12; }
+    .hw { display: inline-block; }
+    #hook-big { display: inline-block; margin-top: 12px; padding: 8px 30px 14px;
+      background: var(--red, #dd1d21); color: var(--yellow, #fbce07); border-radius: 22px;
+      font-size: 116px; line-height: 1; letter-spacing: -0.03em; text-shadow: none; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-scrim"></div>
+    <div id="hook-text" data-layout-allow-overlap>
+      <span class="hook-line"><span class="hw" id="hw1">Isi</span> <span class="hw" id="hw2">minyak</span> <span class="hw" id="hw3">kat</span> <span class="hw" id="hw4">Shell,</span></span>
+      <span class="hook-line"><span class="hw" id="hw5">balik</span> <span class="hw" id="hw6">bawa</span></span>
+      <span id="hook-big">NASI? 🍱</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-scrim", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0);
+    ["#hw1", "#hw2", "#hw3", "#hw4", "#hw5", "#hw6"].forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, 0.1 + i * 0.09);
+    });
+    // The payoff word slams in on the beat (t = 1.0 s)
+    tl.fromTo("#hook-big", { opacity: 0, scale: 1.8 },
+      { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" }, 0.9);
+    // Clean exit with the cut
+    tl.to("#hook-text", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 2.62);
+    tl.to("#hook-scrim", { opacity: 0, duration: 0.18, ease: "power2.in" }, 2.62);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rv-flash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; opacity: 0; }
+    #rv-text { position: absolute; left: 0; top: 360px; width: 1080px; text-align: center;
+      font-family: "Inter", sans-serif; font-weight: 900; color: #fff; opacity: 0; }
+    #rv-l1 { display: block; font-size: 96px; line-height: 1; letter-spacing: -0.03em;
+      text-shadow: 0 6px 24px rgba(0,0,0,.6); }
+    #rv-l2 { display: inline-block; margin-top: 14px; padding: 8px 30px 14px; border-radius: 20px;
+      background: var(--yellow, #fbce07); color: var(--red, #dd1d21); font-size: 120px; line-height: 1;
+      letter-spacing: -0.03em; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <div id="rv-flash"></div>
+    <div id="rv-text"><span id="rv-l1">SATU MEJA</span><span id="rv-l2">PENUH 🍱</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // local 0 = film 10.4; the cut and the hit are at local 0.1
+    tl.fromTo("#rv-flash", { opacity: 0 }, { opacity: 0.85, duration: 0.07, ease: "none" }, 0.03);
+    tl.to("#rv-flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.1);
+    tl.fromTo("#rv-text", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.12);
+    tl.fromTo("#rv-l2", { scale: 0.6 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.22);
+    tl.to("#rv-text", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 1.88);
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>
