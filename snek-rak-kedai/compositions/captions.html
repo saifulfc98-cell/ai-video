@@ -1,0 +1,38 @@
+<template>
+  <style>
+      #root { position: absolute; inset: 0; font-family: 'Poppins', sans-serif; }
+      .yellow { color: #FFD100; }
+
+      .cp { position: absolute; top: 640px; left: 124px; width: 760px; text-align: center;
+            font-family: 'Archivo Black', sans-serif; font-size: 84px; line-height: 1.05; color: #fff;
+            -webkit-text-stroke: 12px #111; paint-order: stroke fill; }
+      .cp .w { display: inline-block; margin: 0 10px; }
+      .cp .hi { color: #FFD100; }
+
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cp1" class="clip cp" data-start="0.08" data-duration="1.44"><span id="cp1-w0" class="w">Sedap</span><span id="cp1-w1" class="w hi">gini!</span></div>
+    <div id="cp2" class="clip cp" data-start="1.56" data-duration="0.76"><span id="cp2-w0" class="w">Tengok</span><span id="cp2-w1" class="w">yang</span><span id="cp2-w2" class="w">kecil</span></div>
+    <div id="cp3" class="clip cp" data-start="2.38" data-duration="1.82"><span id="cp3-w0" class="w">Yang</span><span id="cp3-w1" class="w hi">BESAR</span><span id="cp3-w2" class="w">lah!</span></div>
+    <div id="cp4" class="clip cp" data-start="4.6" data-duration="0.7"><span id="cp4-w0" class="w hi">Sedap!</span></div>
+    <div id="cp5" class="clip cp" data-start="6.9" data-duration="0.9"><span id="cp5-w0" class="w">Ini</span><span id="cp5-w1" class="w">apa</span><span id="cp5-w2" class="w">nama?</span></div>
+    <div id="cp6" class="clip cp" data-start="7.88" data-duration="1.37"><span id="cp6-w0" class="w hi">SIMPUL!</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cp1-w0", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 0.08);
+    tl.fromTo("#cp1-w1", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 0.16);
+    tl.fromTo("#cp2-w0", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 1.56);
+    tl.fromTo("#cp2-w1", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 1.64);
+    tl.fromTo("#cp2-w2", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 1.72);
+    tl.fromTo("#cp3-w0", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 2.38);
+    tl.fromTo("#cp3-w1", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 2.46);
+    tl.fromTo("#cp3-w2", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 2.54);
+    tl.fromTo("#cp4-w0", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 4.6);
+    tl.fromTo("#cp5-w0", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 6.9);
+    tl.fromTo("#cp5-w1", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 6.98);
+    tl.fromTo("#cp5-w2", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 7.06);
+    tl.fromTo("#cp6-w0", {scale: 0.55, opacity: 0}, {scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)"}, 7.88);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
