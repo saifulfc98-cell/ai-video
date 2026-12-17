@@ -110,9 +110,12 @@ CAPS = {  # line -> [(first piece, last piece, text)]
     "rendah": [(0, 1, "Kekal rasa rendah diri,"), (2, 3, "bahawa kita ini semua adalah generasi"), (4, 5, "yang sedang didambakan oleh masyarakat.")],
 }
 
-GRADE = ("eq=contrast=1.15:brightness=-0.05:saturation=0.78:gamma=0.95,"
+# LOOK=asal (default): original camera colours. LOOK=dramatik: dark teal/orange grade.
+LOOK = os.environ.get("LOOK", "asal")
+GRADE_DRAMATIK = ("eq=contrast=1.15:brightness=-0.05:saturation=0.78:gamma=0.95,"
          "colorbalance=rs=-0.06:gs=-0.01:bs=0.08:rm=-0.02:bm=0.03:rh=0.07:gh=0.02:bh=-0.06,"
          "vignette=angle=PI/4.2,noise=alls=5:allf=t")
+GRADE = GRADE_DRAMATIK if LOOK == "dramatik" else "null"
 
 
 # ---------------------------------------------------------------- video

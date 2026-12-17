@@ -1,7 +1,7 @@
 # Teaser dramatik: Majlis Konvokesyen Ke-04 UPTM (60 s, 9:16)
 
 Bahan: 20 klip telefon (persiapan jubah, majlis di dewan, ucapan, temubual graduan PhD).
-Gaya ikut video rujukan (template "Dramatic"): grade gelap teal/oren, vignette, grain,
+Gaya ikut video rujukan (template "Dramatic"), warna asal kamera (grade gelap teal/oren masih ada: `LOOK=dramatik`),
 tajuk typewriter, braam pada potongan besar dan fade ke hitam. **Tiada** kad "PRESENTS / COMING SOON".
 
 * Preview: `output/teaser-preview.mp4` (540x960, tanda air PREVIEW)
