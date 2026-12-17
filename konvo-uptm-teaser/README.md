@@ -34,6 +34,7 @@ Fail: `tools/teaser_dialog.py` (julat dialog) dan `tools/make_teaser.py` (shot, 
 * `output/montage-60s-preview.mp4`: 60 s. Lagu dipanjangkan ikut tempo (ulang 24 beat 0:30–0:43 dan buang 2 beat intro senyap; titik sambung dipilih ikut keserupaan bunyi).
 * `output/montage-48s-preview.mp4`: ikut panjang asal lagu (48 s).
 * **FINAL:** `output/montage-48s-final-1080x1920.mp4` (48.4 s, 1080x1920, 30 fps, -16.7 LUFS).
+* **FINAL tanpa lagu:** `output/montage-48s-final-1080x1920-tanpa-lagu.mp4`: potongan sama, cuma bunyi asal anugerah (0:23.9–0:33.5); senyap di tempat lain, untuk tambah lagu dalam TikTok/IG.
 * Struktur: cut berkelip → persiapan & jurukamera (hitam-putih) → dewan & persembahan (warna, cut setiap 2 beat) → graduan di skrin besar tepat pada drop → ucapan, pentas, PhD → temubual, sidang media, bergambar → close-up senyum (slow-mo) → cut berkelip → hitam.
 * **Detik anugerah Ts. Sazwan (bunyi asal):** muzik diperlahankan jadi latar sayup, suara dewan jelas: "Penerima kedua ialah Ts. Sazwan bin Othman…" (pentas) → "Beliau telah berjaya menamatkan pengajian Doktor Falsafah" (skrin besar, skrol diserahkan) → sorakan → muzik naik semula tepat pada beat. 60s: 0:28.7–0:38.2, 48s: 0:23.9–0:33.5.
 * Lagu diambil daripada video rujukan yang diberi.

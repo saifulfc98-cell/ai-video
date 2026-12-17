@@ -6,6 +6,7 @@ award the music drops to a muffled bed so the hall's own sound (announcer, appla
   python3 tools/make_montage.py preview 60   # 60 s (song extended on the beat)
   python3 tools/make_montage.py preview 48   # song's own length
   python3 tools/make_montage.py final 60     # 1080x1920
+  NO_SONG=1 python3 tools/make_montage.py final 48   # same cut, only the award's own sound
 
 The song is taken from the reference video (env MONTAGE_SONG, a video or audio file).
 """
@@ -19,6 +20,7 @@ SONG = os.environ.get("MONTAGE_SONG", f"{SRC}/ef99612e-1000035446.mp4")
 WORK = os.environ.get("TEASER_WORK", "/tmp/claude-0/s/792683085558/scratchpad/montage")
 SR = 48000
 FPS = 30
+NO_SONG = os.environ.get("NO_SONG") == "1"   # cut to the song's beats, but export without it
 
 
 def clip(n):
@@ -160,6 +162,8 @@ def mix_raw(song, rs, re):
         i = int((rs + o) * SR)
         x = x[: N - i]
         voice[i:i + len(x)] += x
+    if NO_SONG:                      # award sound only; add the song in TikTok/IG instead
+        return np.repeat(voice[:, None], 2, axis=1)
     return music + voice[:, None]
 
 
@@ -290,6 +294,8 @@ def main():
     out_dir = os.path.join(PROJ, "output")
     os.makedirs(out_dir, exist_ok=True)
     name = f"montage-{v}s-preview.mp4" if mode == "preview" else f"montage-{v}s-final-1080x1920.mp4"
+    if NO_SONG:
+        name = name.replace(".mp4", "-tanpa-lagu.mp4")
     out = os.path.join(out_dir, name)
     vf = []
     if mode == "preview":
