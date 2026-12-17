@@ -28,3 +28,11 @@ tajuk typewriter, braam pada potongan besar dan fade ke hitam. **Tiada** kad "PR
 
 Muzik disintesis sendiri (drone, braam, tik jam, degupan jantung, riser, pad + piano Am–F–C–G), jadi bebas hak cipta.
 Fail: `tools/teaser_dialog.py` (julat dialog) dan `tools/make_teaser.py` (shot, muzik, kapsyen, mix).
+
+## Versi 2: montaj muzik (gaya rujukan ke-2, tanpa teks/kapsyen)
+
+* `output/montage-60s-preview.mp4`: 60 s. Lagu dipanjangkan ikut tempo (ulang 24 beat 0:30–0:43 dan buang 2 beat intro senyap; titik sambung dipilih ikut keserupaan bunyi).
+* `output/montage-48s-preview.mp4`: ikut panjang asal lagu (48 s).
+* Struktur: cut berkelip → persiapan & jurukamera (hitam-putih) → dewan & persembahan (warna, cut setiap 2 beat) → graduan di skrin besar tepat pada drop → ucapan, pentas, PhD → temubual, sidang media, bergambar → close-up senyum (slow-mo) → cut berkelip → hitam.
+* Lagu diambil daripada video rujukan yang diberi.
+* Render final: `python3 tools/make_montage.py final 60` (atau `48`).
