@@ -15,93 +15,118 @@ W, H, FPS = 1080, 1920, 30
 #         push=(scale_from, scale_to), origin="x% y%", whip_in="left|right|up"
 # ---------------------------------------------------------------------------
 SHOTS = [
-    # 1. HOOK – Tabah, interview: "Tidak pernah saya bayangkan sama sekali"
-    ("hook", "c5339", 0.00, 0.00, 2.20, dict(audio=1.6, push=(1.75, 1.95), origin="60% 17%")),
-    # 2. teaser freeze card is an image scene (see CARDS)
-    # 3. PREP – getting ready
-    ("prep1", "c5233", 0.40, 4.60, 5.90, dict(audio=0.25, rate=0.75, push=(1.12, 1.22), origin="45% 22%", whip_in="right")),
-    ("prep2", "c5233", 4.50, 5.90, 7.00, dict(audio=0.25, rate=0.75, push=(1.45, 1.55), origin="50% 45%")),
-    ("prep3", "c5234", 1.00, 7.00, 8.20, dict(audio=0.25, rate=0.75, push=(1.25, 1.15), origin="55% 30%")),
-    ("prep4", "c5233", 12.0, 8.20, 9.40, dict(audio=0.25, rate=0.75, push=(1.10, 1.20), origin="40% 30%")),
-    ("prep5", "c5342", 1.50, 9.40, 10.80, dict(audio=0.25, push=(1.30, 1.40), origin="50% 35%")),
-    # 4. THE HALL
-    ("hall1", "c5250", 1.00, 10.80, 12.20, dict(audio=0.35, push=(1.05, 1.15), origin="60% 50%", whip_in="up")),
-    ("hall2", "c5250", 44.0, 12.20, 13.40, dict(audio=0.35, rate=0.8, push=(1.15, 1.08), origin="50% 60%")),
-    ("hall3", "c5265", 12.0, 13.40, 14.60, dict(audio=0.6, push=(1.25, 1.35), origin="50% 60%")),
-    ("hall4", "c5265", 50.0, 14.60, 15.70, dict(audio=0.6, push=(1.35, 1.25), origin="40% 70%")),
-    # 5. DECLARATION – audio runs under three pictures (separate <audio>)
-    ("decl1", "c5267", 23.40, 15.70, 18.70, dict(push=(1.10, 1.25), origin="30% 30%", whip_in="right")),
-    ("decl2", "c5269", 146.0, 18.70, 20.70, dict(push=(1.05, 1.12), origin="50% 50%")),
-    ("decl3", "c5250", 92.0, 20.70, 22.75, dict(push=(1.10, 1.25), origin="50% 45%")),
-    # 6. THE ANNOUNCEMENT – "Seterusnya, penerima kedua ialah Tabah Sazwan bin Othman"
-    ("ann1", "c5294", 12.50, 22.75, 25.83, dict(audio=1.5, push=(1.05, 1.30), origin="35% 30%", whip_in="left")),
-    ("ann2", "c5294", 15.58, 25.83, 27.40, dict(audio=1.5, push=(1.55, 1.65), origin="30% 30%")),
-    # "Beliau telah berjaya menamatkan pengajian Doktor Falsafah" (separate <audio>)
-    ("grad1", "c5294", 56.0, 27.40, 29.00, dict(push=(1.30, 1.45), origin="72% 40%")),
-    ("grad2", "c5294", 60.0, 29.00, 30.65, dict(push=(1.35, 1.55), origin="45% 52%")),
-    # 7. PAYOFF freeze card (image scene, 30.65-33.65)
-    # 8. WISDOM – Pro-Canselor: "Setinggi mana pun kita terbang ..."
-    ("wis1", "c5290", 96.0, 33.65, 35.00, dict(push=(1.25, 1.35), origin="45% 35%", whip_in="up")),
-    ("wis2", "c5267", 51.0, 35.00, 36.45, dict(rate=0.8, push=(1.30, 1.40), origin="50% 45%")),
-    ("wis3", "c5267", 69.0, 36.45, 39.35, dict(rate=0.8, push=(1.30, 1.42), origin="40% 40%")),
-    ("wis4", "c5290", 19.0, 39.35, 41.95, dict(push=(1.35, 1.48), origin="45% 40%")),
-    ("wis5", "c5267", 56.0, 41.95, 43.60, dict(rate=0.8, push=(1.30, 1.40), origin="50% 45%")),
-    ("wis6", "c5267", 63.0, 43.60, 45.15, dict(rate=0.8, push=(1.35, 1.45), origin="40% 40%")),
-    # 9. AFTER – photos and media
-    ("aft1", "c5367", 0.50, 45.15, 46.45, dict(audio=0.3, push=(1.10, 1.20), origin="50% 50%", whip_in="right")),
-    ("aft2", "c5368", 1.00, 46.45, 47.65, dict(audio=0.3, push=(1.20, 1.10), origin="50% 45%")),
-    ("aft3", "c5370", 4.00, 47.65, 48.95, dict(audio=0.3, push=(1.15, 1.25), origin="45% 40%")),
-    ("aft4", "c5371", 7.00, 48.95, 50.15, dict(audio=0.3, push=(1.25, 1.35), origin="35% 45%")),
-    # 10. CLOSER – "Ini adalah satu pengiktirafan."
-    ("close", "c5339", 12.10, 50.15, 52.50, dict(audio=1.6, push=(1.70, 1.90), origin="58% 18%", whip_in="left")),
-    # 11. END CARD background
-    ("end", "c5342", 4.00, 52.50, 57.00, dict(rate=0.6, push=(1.35, 1.50), origin="50% 30%")),
+    # ---- 1. STROBE OPEN (B&W, 0.1 s flashes) ----
+    ("so1", "c5367", 4.60, 0.00, 0.10, dict(bw=1, push=(1.3, 1.35))),
+    ("so2", "c5265", 40.0, 0.10, 0.20, dict(bw=1, push=(1.4, 1.45), origin="50% 30%")),
+    ("so3", "c5233", 8.40, 0.20, 0.30, dict(bw=1, push=(1.6, 1.65), origin="50% 25%")),
+    ("so4", "c5250", 1.00, 0.30, 0.40, dict(bw=1, push=(1.2, 1.25))),
+    ("so5", "c5370", 2.00, 0.40, 0.50, dict(bw=1, push=(1.5, 1.55), origin="30% 35%")),
+    ("so6", "c5294", 60.0, 0.50, 0.60, dict(bw=1, push=(1.5, 1.55), origin="45% 52%")),
+    ("so7", "c5290", 19.0, 0.60, 0.70, dict(bw=1, push=(1.5, 1.55), origin="45% 40%")),
+    ("so8", "c5367", 0.80, 0.70, 0.80, dict(bw=1, push=(1.3, 1.35), origin="20% 40%")),
+    # ---- 2. HOOK (B&W) "Tidak pernah saya bayangkan sama sekali" ----
+    ("hook", "c5339", 0.00, 0.80, 3.00, dict(bw=1, audio=1.6, push=(1.75, 1.95), origin="60% 17%")),
+    # ---- 3. PREP details (B&W, slow-mo) ----
+    ("prep1", "c5233", 0.40, 3.00, 4.00, dict(bw=1, audio=0.2, rate=0.75, push=(1.5, 1.6), origin="45% 30%", whip_in="right")),
+    ("prep2", "c5234", 1.00, 4.00, 5.00, dict(bw=1, audio=0.2, rate=0.75, push=(1.6, 1.5), origin="55% 30%")),
+    ("prep3", "c5233", 4.50, 5.00, 6.00, dict(bw=1, audio=0.2, rate=0.75, push=(1.9, 2.0), origin="50% 45%")),
+    ("prep4", "c5234", 4.50, 6.00, 7.00, dict(bw=1, audio=0.2, rate=0.75, push=(1.5, 1.6), origin="60% 30%")),
+    ("prep5", "c5233", 12.0, 7.00, 8.00, dict(bw=1, audio=0.2, rate=0.75, push=(1.3, 1.4), origin="40% 30%")),
+    ("prep6", "c5342", 1.50, 8.00, 9.00, dict(bw=1, audio=0.2, rate=0.75, push=(1.4, 1.5), origin="50% 35%")),
+    # ---- 4. DECLARATION (B&W) - audio detached, speaker shots stay in sync ----
+    ("dec1", "c5267", 23.40, 9.00, 10.40, dict(bw=1, push=(1.3, 1.4), origin="30% 30%", whip_in="up")),
+    ("dec2", "c5250", 1.00, 10.40, 11.40, dict(bw=1, push=(1.1, 1.2), origin="60% 50%")),
+    ("dec3", "c5250", 44.0, 11.40, 12.40, dict(bw=1, rate=0.8, push=(1.2, 1.1), origin="50% 60%")),
+    ("dec4", "c5268", 135.0, 12.40, 13.50, dict(bw=1, push=(1.1, 1.2), origin="50% 50%")),
+    ("dec5", "c5267", 27.90, 13.50, 16.05, dict(bw=1, push=(1.2, 1.45), origin="30% 30%")),
+    # ---- 5. COLOUR FLIP on "dibuka" ----
+    ("col1", "c5265", 50.0, 16.05, 17.00, dict(push=(1.4, 1.25), origin="40% 70%", whip_in="up")),
+    ("col2", "c5265", 12.0, 17.00, 17.90, dict(push=(1.25, 1.35), origin="50% 60%")),
+    ("col3", "c5250", 92.0, 17.90, 18.70, dict(push=(1.1, 1.25), origin="50% 45%")),
+    ("col4", "c5269", 146.0, 18.70, 19.50, dict(push=(1.05, 1.15), origin="50% 50%")),
+    # ---- 6. ANNOUNCEMENT "Seterusnya, penerima kedua ialah Tabah Sazwan bin Othman" ----
+    ("ann1", "c5294", 12.50, 19.50, 22.58, dict(audio=1.5, push=(1.05, 1.30), origin="35% 30%", whip_in="left")),
+    ("ann2", "c5294", 15.58, 22.58, 24.15, dict(audio=1.5, push=(1.55, 1.70), origin="30% 30%")),
+    # 7. PAYOFF still (image layer 24.15-26.40)
+    # ---- 8. "Beliau telah berjaya menamatkan pengajian Doktor Falsafah" ----
+    ("grad1", "c5294", 56.0, 26.40, 28.00, dict(push=(1.30, 1.45), origin="72% 40%")),
+    ("grad2", "c5294", 60.0, 28.00, 29.65, dict(push=(1.35, 1.55), origin="45% 52%")),
+    # ---- 9. WISDOM ----
+    ("wis1", "c5290", 72.10, 29.65, 31.00, dict(push=(1.25, 1.35), origin="45% 35%", whip_in="up")),
+    ("wis2", "c5267", 51.0, 31.00, 32.45, dict(rate=0.8, push=(1.30, 1.40), origin="50% 45%")),
+    ("wis3", "c5267", 69.0, 32.45, 35.35, dict(rate=0.8, push=(1.30, 1.42), origin="40% 40%")),
+    ("wis4", "c5290", 19.0, 35.35, 37.95, dict(push=(1.35, 1.48), origin="45% 40%")),
+    ("wis5", "c5267", 56.0, 37.95, 39.60, dict(rate=0.8, push=(1.30, 1.40), origin="50% 45%")),
+    ("wis6", "c5267", 63.0, 39.60, 41.15, dict(rate=0.8, push=(1.35, 1.45), origin="40% 40%")),
+    # ---- 10. AFTER (colour, media + photographers) ----
+    ("aft1", "c5367", 0.50, 41.15, 42.10, dict(audio=0.3, push=(1.15, 1.25), origin="50% 50%", whip_in="right")),
+    ("aft2", "c5367", 4.60, 42.10, 43.05, dict(audio=0.3, push=(1.35, 1.45), origin="30% 40%")),
+    ("aft3", "c5370", 4.00, 43.05, 44.05, dict(audio=0.3, push=(1.15, 1.25), origin="45% 40%")),
+    ("aft4", "c5371", 7.00, 44.05, 45.00, dict(audio=0.3, push=(1.25, 1.35), origin="35% 45%")),
+    # ---- 11. STROBE OUT (B&W) ----
+    ("sx1", "c5371", 3.00, 45.00, 45.10, dict(bw=1, push=(1.4, 1.45))),
+    ("sx2", "c5233", 2.00, 45.10, 45.20, dict(bw=1, push=(1.6, 1.65), origin="50% 25%")),
+    ("sx3", "c5294", 56.0, 45.20, 45.30, dict(bw=1, push=(1.4, 1.45), origin="72% 40%")),
+    ("sx4", "c5265", 100.0, 45.30, 45.40, dict(bw=1, push=(1.3, 1.35))),
+    ("sx5", "c5367", 4.80, 45.40, 45.50, dict(bw=1, push=(1.5, 1.55), origin="20% 40%")),
+    ("sx6", "c5250", 30.0, 45.50, 45.60, dict(bw=1, push=(1.2, 1.25))),
+    ("sx7", "c5370", 9.00, 45.60, 45.70, dict(bw=1, push=(1.5, 1.55), origin="30% 35%")),
+    # ---- 12. CLOSER (B&W) "Ini adalah satu pengiktirafan." ----
+    ("close", "c5339", 12.10, 45.70, 48.05, dict(bw=1, audio=1.6, push=(1.70, 1.90), origin="58% 18%")),
+    # ---- 13. END (B&W) ----
+    ("end", "c5342", 4.00, 48.05, 51.00, dict(bw=1, rate=0.6, push=(1.35, 1.50), origin="50% 30%")),
 ]
 
 # Detached speech (J/L cuts): (id, clip, media_start, media_end, t_start, volume)
 SPEECH = [
-    ("sp-decl", "c5267", 23.40, 30.45, 15.70, 1.5),
-    ("sp-grad", "c5294", 28.20, 31.45, 27.40, 1.5),
-    ("sp-w1", "c5290", 72.10, 74.70, 33.65, 1.6),
-    ("sp-w2", "c5290", 75.20, 78.10, 36.45, 1.6),
-    ("sp-w3", "c5290", 78.60, 80.90, 39.55, 1.6),
-    ("sp-w4", "c5290", 81.80, 84.90, 42.05, 1.6),
+    ("sp-decl", "c5267", 23.40, 30.45, 9.00, 1.5),
+    ("sp-grad", "c5294", 28.20, 31.45, 26.40, 1.5),
+    ("sp-w1", "c5290", 72.10, 74.70, 29.65, 1.6),
+    ("sp-w2", "c5290", 75.20, 78.10, 32.45, 1.6),
+    ("sp-w3", "c5290", 78.60, 80.90, 35.55, 1.6),
+    ("sp-w4", "c5290", 81.80, 84.90, 38.05, 1.6),
 ]
 
 # Sound effects: (id, file, t_start, media_start, duration, volume)
 SFX = [
-    ("fx-hit1", "impact-bass-1", 2.23, 0.0, 2.0, 0.9),
-    ("fx-wh1", "whoosh-cinematic", 3.20, 1.0, 2.6, 0.55),
-    ("fx-wh2", "whoosh", 10.62, 0.0, 0.57, 0.6),
-    ("fx-wh3", "whoosh-short", 15.52, 0.0, 0.57, 0.6),
-    ("fx-hit2", "impact-bass-2", 22.08, 0.0, 2.4, 0.8),
-    ("fx-wh4", "whoosh", 22.60, 0.0, 0.57, 0.5),
-    ("fx-rise", "riser", 22.80, 1.15, 3.06, 0.45),
-    ("fx-hit3", "impact-bass-1", 25.86, 0.0, 2.0, 0.85),
-    ("fx-hit4", "impact-bass-2", 30.68, 0.0, 2.4, 0.9),
-    ("fx-spk1", "sparkle", 30.75, 0.0, 1.8, 0.5),
-    ("fx-wh5", "whoosh-cinematic", 32.25, 1.0, 2.6, 0.45),
-    ("fx-wh6", "whoosh", 45.00, 0.0, 0.57, 0.55),
-    ("fx-wh7", "whoosh-short", 50.00, 0.0, 0.57, 0.55),
-    ("fx-spk2", "sparkle", 52.55, 0.0, 1.8, 0.45),
+    ("fx-in", "whoosh-cinematic", 0.00, 1.20, 1.4, 0.55),
+    ("fx-s1", "pop", 0.00, 0.0, 0.25, 0.35),
+    ("fx-s2", "pop", 0.30, 0.0, 0.25, 0.3),
+    ("fx-s3", "pop", 0.60, 0.0, 0.25, 0.3),
+    ("fx-hit0", "impact-bass-1", 0.80, 0.0, 2.0, 0.6),
+    ("fx-wh1", "whoosh-short", 2.88, 0.0, 0.57, 0.5),
+    ("fx-wh2", "whoosh", 8.85, 0.0, 0.57, 0.5),
+    ("fx-rise", "riser", 13.0, 0.10, 3.06, 0.5),
+    ("fx-flip", "impact-bass-2", 16.05, 0.0, 2.4, 0.95),
+    ("fx-wh3", "whoosh-cinematic", 15.75, 1.0, 1.6, 0.5),
+    ("fx-wh4", "whoosh", 19.35, 0.0, 0.57, 0.5),
+    ("fx-hit2", "impact-bass-1", 24.15, 0.0, 2.0, 0.9),
+    ("fx-spk", "sparkle", 24.20, 0.0, 1.8, 0.5),
+    ("fx-wh5", "whoosh-short", 29.50, 0.0, 0.57, 0.45),
+    ("fx-wh6", "whoosh", 41.00, 0.0, 0.57, 0.5),
+    ("fx-x1", "pop", 45.00, 0.0, 0.25, 0.3),
+    ("fx-x2", "pop", 45.30, 0.0, 0.25, 0.3),
+    ("fx-x3", "pop", 45.60, 0.0, 0.25, 0.3),
+    ("fx-hit3", "impact-bass-2", 45.70, 0.0, 2.4, 0.7),
+    ("fx-wh7", "whoosh-cinematic", 47.90, 1.0, 2.0, 0.4),
 ]
 
 # Captions for speech: (t_start, t_end, html)
 CAPTIONS = [
-    (0.05, 1.15, 'Tidak pernah saya <b>bayangkan</b>'),
-    (1.15, 2.20, '<b>sama sekali…</b>'),
-    (21.0 - 5.3 + 0.0, 17.9, 'Dengan ini saya <b>mengisytiharkan</b>'),
-    (17.9, 20.0, 'Majlis Konvokesyen UPTM'),
-    (20.0, 22.75, 'kali keempat <b>dibuka.</b>'),
-    (22.8, 24.4, 'Seterusnya, penerima kedua ialah'),
-    (24.4, 27.40, '<b>Tabah Sazwan bin Othman</b>'),
-    (27.45, 29.0, 'Beliau telah <b>berjaya</b>'),
-    (29.0, 30.65, 'menamatkan pengajian <b>Doktor Falsafah</b>'),
-    (33.70, 36.30, 'Setinggi mana pun kita <b>terbang</b>'),
-    (36.45, 39.40, 'di langit yang <b>biru</b>,<br>yang kini makin membiru'),
-    (39.55, 41.95, 'jangan sekali-kali kita <b>lupa</b>'),
-    (42.05, 45.15, '<b>rumput menghijau</b><br>tempat kita mula berpijak'),
-    (50.20, 52.50, 'Ini adalah satu <b>pengiktirafan.</b>'),
+    (0.85, 1.95, 'Tidak pernah saya bayangkan'),
+    (1.95, 3.00, 'sama sekali…'),
+    (9.05, 11.20, 'Dengan ini saya mengisytiharkan'),
+    (11.20, 13.30, 'Majlis Konvokesyen UPTM'),
+    (13.30, 16.05, 'kali keempat dibuka.'),
+    (19.55, 21.15, 'Seterusnya, penerima kedua ialah'),
+    (21.15, 24.15, 'Tabah Sazwan bin Othman'),
+    (26.45, 28.00, 'Beliau telah berjaya'),
+    (28.00, 29.65, 'menamatkan pengajian Doktor Falsafah'),
+    (29.70, 32.30, 'Setinggi mana pun kita terbang'),
+    (32.45, 35.35, 'di langit yang biru,<br>yang kini makin membiru'),
+    (35.55, 37.95, 'jangan sekali-kali kita lupa'),
+    (38.05, 41.15, 'rumput menghijau<br>tempat kita mula berpijak'),
+    (45.75, 48.05, 'Ini adalah satu pengiktirafan.'),
 ]
 
 WHIP_CUTS = {s[0]: s[5].get("whip_in") for s in SHOTS if s[5].get("whip_in")}
@@ -117,7 +142,7 @@ def shot_html(i, s):
     rate = o.get("rate", 1.0)
     audio = o.get("audio")
     attrs = [
-        f'id="v-{sid}"', 'class="clip footage"', f'src="assets/footage/{clip}.mp4"',
+        f'id="v-{sid}"', f'class="clip footage {"bw" if o.get("bw") else "col"}"', f'src="assets/footage/{clip}.mp4"',
         f'data-start="{fmt(t0)}"', f'data-duration="{fmt(dur)}"', f'data-media-start="{fmt(ms)}"',
         'data-track-index="0"', "playsinline",
     ]
@@ -178,57 +203,33 @@ def main():
 
 
 TEXT_JS = r"""
-      // ---- flashes on the big cuts ----
-      [["#fl1", 2.20], ["#fl2", 22.75], ["#fl3", 30.65], ["#fl4", 52.50]].forEach(([id, t]) => {
-        tl.fromTo(id, {opacity: 0}, {opacity: 0.95, duration: 0.05, ease: "power4.in"}, t - 0.05);
-        tl.to(id, {opacity: 0, duration: 0.35, ease: "power2.out"}, t + 0.02);
+      // ---- flashes ----
+      [["#fl1", 0.80], ["#fl2", 16.05], ["#fl3", 24.15], ["#fl4", 45.70]].forEach(([id, t]) => {
+        tl.fromTo(id, {opacity: 0}, {opacity: 0.9, duration: 0.05, ease: "power4.in"}, t - 0.05);
+        tl.to(id, {opacity: 0, duration: 0.4, ease: "power2.out"}, t + 0.02);
       });
-      // ---- teaser card (2.20 - 4.60) ----
-      tl.fromTo("#t1-bg", {scale: 1.15}, {scale: 1.25, duration: 2.4, ease: "none"}, 2.2);
-      tl.fromTo("#t1-photo", {scale: 1.25, rotation: -6, y: 60, opacity: 0}, {scale: 1, rotation: -3, y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)"}, 2.2);
-      tl.to("#t1-photo", {scale: 1.05, rotation: -2, duration: 1.9, ease: "sine.inOut"}, 2.65);
-      tl.fromTo("#t1-kicker", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "power3.out"}, 2.45);
-      tl.fromTo("#t1-name", {opacity: 0, scale: 1.25, y: 30}, {opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "power4.out"}, 2.6);
-      tl.fromTo("#t1-rule", {scaleX: 0}, {scaleX: 1, duration: 0.5, ease: "power3.out"}, 2.9);
-      tl.to("#t1-wrap", {opacity: 0, y: -40, duration: 0.25, ease: "power2.in"}, 4.32);
-      // ---- hall kicker (10.80 - 14.60) ----
-      tl.fromTo("#k1-a", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.45, ease: "power3.out"}, 11.0);
-      tl.fromTo("#k1-b", {opacity: 0, scale: 1.3}, {opacity: 1, scale: 1, duration: 0.7, ease: "power4.out"}, 11.15);
-      tl.fromTo("#k1-c", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.4, ease: "power3.out"}, 11.45);
-      tl.to("#k1-wrap", {opacity: 0, duration: 0.3, ease: "power2.in"}, 14.25);
-      // ---- name lower third (25.83 - 30.65) ----
-      tl.fromTo("#lt-bar", {scaleY: 0}, {scaleY: 1, duration: 0.3, ease: "power3.out"}, 25.83);
-      tl.fromTo("#lt-name", {opacity: 0, x: -60}, {opacity: 1, x: 0, duration: 0.45, ease: "power4.out"}, 25.9);
-      tl.fromTo("#lt-role", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 26.1);
-      tl.to("#lt-wrap", {opacity: 0, x: -40, duration: 0.3, ease: "power2.in"}, 28.65);
-      // ---- payoff card (30.65 - 33.65) ----
-      tl.fromTo("#p1-bg", {scale: 1.2}, {scale: 1.32, duration: 3.0, ease: "none"}, 30.65);
-      tl.fromTo("#p1-photo", {scale: 1.4, rotation: 4, opacity: 0}, {scale: 1, rotation: 2, opacity: 1, duration: 0.5, ease: "back.out(1.4)"}, 30.65);
-      tl.to("#p1-photo", {scale: 1.06, rotation: 1, duration: 2.5, ease: "sine.inOut"}, 31.15);
-      tl.fromTo("#p1-top", {opacity: 0, y: -30}, {opacity: 1, y: 0, duration: 0.4, ease: "power3.out"}, 30.85);
-      tl.fromTo("#p1-big", {opacity: 0, scale: 1.6}, {opacity: 1, scale: 1, duration: 0.5, ease: "power4.out"}, 31.0);
-      tl.fromTo("#p1-sub", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.45, ease: "power3.out"}, 31.35);
-      tl.to("#p1-wrap", {opacity: 0, duration: 0.25, ease: "power2.in"}, 33.35);
-      // ---- light leak over the wisdom section (34.6 - 45.2) ----
-      tl.fromTo("#leak", {opacity: 0}, {opacity: 0.55, duration: 1.6, ease: "sine.out"}, 34.8);
-      tl.to("#leak", {opacity: 0.25, duration: 3.0, ease: "sine.inOut"}, 37.0);
-      tl.to("#leak", {opacity: 0.6, duration: 2.5, ease: "sine.inOut"}, 40.5);
-      tl.to("#leak", {opacity: 0, duration: 1.0, ease: "sine.in"}, 44.0);
-      tl.fromTo(".leak-amber", {xPercent: -20, scale: 0.92}, {xPercent: 18, scale: 1.1, duration: 10.4, ease: "sine.inOut"}, 34.8);
-      tl.fromTo(".leak-gold", {xPercent: -28, rotation: -6}, {xPercent: 24, rotation: 4, duration: 10.4, ease: "sine.inOut"}, 34.8);
+      // ---- light streaks (open + colour flip) ----
+      [["#st1", 0.0, 0.8], ["#st2", 15.75, 0.75]].forEach(([id, t, d]) => {
+        tl.fromTo(id, {opacity: 0}, {opacity: 1, duration: d * 0.3, ease: "power2.out"}, t);
+        tl.fromTo(id + " .bar", {xPercent: -60}, {xPercent: 60, duration: d, ease: "power2.inOut", stagger: 0.04}, t);
+        tl.to(id, {opacity: 0, duration: d * 0.35, ease: "power2.in"}, t + d * 0.65);
+      });
+      // ---- payoff still (24.15 - 26.40) ----
+      tl.fromTo("#p1-img", {scale: 1.3}, {scale: 1.08, duration: 0.5, ease: "power4.out"}, 24.15);
+      tl.to("#p1-img", {scale: 1.0, duration: 1.75, ease: "sine.out"}, 24.65);
+      tl.fromTo("#p1-a", {opacity: 0, scale: 1.12}, {opacity: 1, scale: 1, duration: 0.8, ease: "power3.out"}, 24.35);
+      tl.fromTo("#p1-b", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 24.6);
+      tl.to("#p1-wrap", {opacity: 0, duration: 0.2, ease: "power2.in"}, 26.15);
       // ---- captions pop ----
       document.querySelectorAll(".cap").forEach((el) => {
         const t = parseFloat(el.dataset.start);
-        tl.fromTo(el.querySelector(".cap-in"), {opacity: 0, y: 18, scale: 0.94}, {opacity: 1, y: 0, scale: 1, duration: 0.18, ease: "power3.out"}, t);
+        tl.fromTo(el.querySelector(".cap-in"), {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.15, ease: "power3.out"}, t);
       });
-      // ---- end card (52.50 - 57.00) ----
-      tl.fromTo("#e-dim", {opacity: 0}, {opacity: 0.55, duration: 0.8, ease: "sine.out"}, 52.5);
-      tl.fromTo("#e-a", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6, ease: "power3.out"}, 52.75);
-      tl.fromTo("#e-b", {opacity: 0, scale: 1.2, y: 20}, {opacity: 1, scale: 1, y: 0, duration: 0.9, ease: "power4.out"}, 53.0);
-      tl.fromTo("#e-rule", {scaleX: 0}, {scaleX: 1, duration: 0.6, ease: "power3.out"}, 53.5);
-      tl.fromTo("#e-c", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 53.7);
-      tl.fromTo("#e-d", {opacity: 0}, {opacity: 1, duration: 0.6, ease: "sine.out"}, 54.1);
-      tl.fromTo("#fade-out", {opacity: 0}, {opacity: 1, duration: 0.8, ease: "sine.in"}, 56.15);
+      // ---- end title (48.05 - 50.60) ----
+      tl.fromTo("#e-dim", {opacity: 0}, {opacity: 0.6, duration: 0.6, ease: "sine.out"}, 48.05);
+      tl.fromTo("#e-a", {opacity: 0, scale: 1.15}, {opacity: 1, scale: 1, duration: 1.0, ease: "power3.out"}, 48.25);
+      tl.fromTo("#e-b", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.7, ease: "power3.out"}, 48.55);
+      tl.fromTo("#e-c", {opacity: 0}, {opacity: 1, duration: 0.5, ease: "sine.out"}, 48.75);
 """
 
 TEMPLATE = """<!doctype html>
@@ -262,9 +263,11 @@ TEMPLATE = """<!doctype html>
       .sub {{ font-family: var(--font-ui); font-weight: 600; font-size: 32px; color: #f2eee6; text-align: center; letter-spacing: 0.04em; }}
       /* captions: bottom of the safe band */
       .cap {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; z-index: 80; pointer-events: none; }}
-      .cap-in {{ position: absolute; left: 120px; width: 660px; top: 1095px; text-align: center; font-family: var(--font-ui); font-weight: 700; font-size: 44px; line-height: 1.22; color: #fff;
+      .cap-in {{ position: absolute; left: 120px; width: 660px; top: 1095px; text-align: center; font-family: var(--font-ui); font-weight: 600; font-size: 38px; line-height: 1.25; letter-spacing: 0.01em; color: #fff;
         text-shadow: 0 2px 3px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.85), 0 0 40px rgba(0,0,0,0.6); }}
-      .cap-in b {{ color: var(--gold); font-weight: 800; }}
+      .cap-in b {{ font-weight: 700; }}
+      .streak {{ position: absolute; inset: 0; opacity: 0; z-index: 88; pointer-events: none; mix-blend-mode: screen; overflow: hidden; }}
+      .streak .bar {{ position: absolute; left: -20%; width: 140%; border-radius: 50%; filter: blur(14px); }}
       /* lower third */
       #lt-wrap {{ position: absolute; left: 130px; top: 330px; width: 650px; }}
       #lt-bar {{ position: absolute; left: 0; top: 4px; width: 8px; height: 150px; background: var(--gold); transform-origin: 50% 0%; }}
@@ -280,70 +283,37 @@ TEMPLATE = """<!doctype html>
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="57" data-width="{W}" data-height="{H}" data-motion-blur="on">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51" data-width="{W}" data-height="{H}" data-motion-blur="on">
       <!-- ================= FOOTAGE ================= -->
 {shots}
 
-      <!-- teaser freeze card -->
-      <div id="t1" class="clip layer" data-start="2.2" data-duration="2.4" data-track-index="1" style="z-index:60">
-        <img id="t1-bg" class="card-bg" src="assets/img/stage-handover.jpg" alt="" />
-        <div id="t1-wrap" class="layer">
-          <div id="t1-kicker" class="kicker" style="position:absolute; left:120px; width:768px; top:400px">Konvokesyen ke-04</div>
-          <div id="t1-photo" class="photo" style="top:480px"><img src="assets/img/stage-handover.jpg" alt="" /></div>
-          <div style="position:absolute; left:120px; width:660px; top:1060px">
-            <div id="t1-name" class="name" style="font-size:72px">Dr. Tabah<br />Sazwan Othman</div>
-            <div id="t1-rule" class="rule"></div>
+      <!-- payoff still -->
+      <div id="p1" class="clip layer" data-start="24.15" data-duration="2.25" data-track-index="1" style="z-index:63">
+        <img id="p1-img" class="still card-bg" src="assets/img/stage-handover.jpg" alt="" style="object-position:72% 40%; transform-origin:60% 35%" />
+        <div id="p1-wrap" class="layer">
+          <div style="position:absolute; left:120px; width:680px; top:300px; text-align:center">
+            <div id="p1-a" class="kicker" style="font-size:30px; color:#fff">Dr. Tabah Sazwan Othman</div>
+            <div id="p1-b" class="sub" style="margin-top:16px; font-size:28px; letter-spacing:0.18em; color:var(--gold)">DOKTOR FALSAFAH</div>
           </div>
         </div>
       </div>
 
-      <!-- hall kicker -->
-      <div id="k1" class="clip layer" data-start="10.8" data-duration="3.8" data-track-index="1" style="z-index:61">
-        <div id="k1-wrap" style="position:absolute; left:120px; width:768px; top:520px; text-align:center">
-          <div id="k1-a" class="kicker" style="font-size:28px">Universiti Poly-Tech Malaysia</div>
-          <div id="k1-b" class="name" style="font-size:76px; margin-top:18px">KONVOKESYEN<br />KE-04</div>
-          <div id="k1-c" class="sub" style="margin-top:22px">Kuala Lumpur · 2026</div>
-        </div>
-      </div>
-
-      <!-- name lower third -->
-      <div id="lt" class="clip layer" data-start="25.83" data-duration="3.17" data-track-index="1" style="z-index:62">
-        <div id="lt-wrap">
-          <div id="lt-bar"></div>
-          <div id="lt-name">Tabah Sazwan<br />Othman</div>
-          <div id="lt-role">Doktor Falsafah<br />Pentadbiran Perniagaan</div>
-        </div>
-      </div>
-
-      <!-- payoff freeze card -->
-      <div id="p1" class="clip layer" data-start="30.65" data-duration="3.0" data-track-index="1" style="z-index:63">
-        <img id="p1-bg" class="card-bg" src="assets/img/stage-handover.jpg" alt="" />
-        <div id="p1-wrap" class="layer">
-          <div id="p1-top" class="kicker" style="position:absolute; left:120px; width:768px; top:380px">Doctor of Philosophy</div>
-          <div id="p1-photo" class="photo" style="top:470px"><img src="assets/img/stage-handover.jpg" alt="" /></div>
-          <div id="p1-big" class="name" style="position:absolute; left:120px; width:660px; top:1060px; font-size:96px">Dr. Tabah</div>
-          <div id="p1-sub" class="sub" style="position:absolute; left:120px; width:660px; top:1185px">Pentadbiran Perniagaan</div>
-        </div>
-      </div>
-
-      <!-- end card -->
-      <div id="e" class="clip layer" data-start="52.5" data-duration="4.5" data-track-index="1" style="z-index:64">
+      <!-- end title -->
+      <div id="e" class="clip layer" data-start="48.05" data-duration="2.95" data-track-index="1" style="z-index:64">
         <div id="e-dim"></div>
-        <div style="position:absolute; left:120px; width:660px; top:720px; text-align:center">
-          <div id="e-a" class="kicker" style="font-size:34px; color:#f5e2b0">Tahniah</div>
-          <div id="e-b" class="name" style="font-size:76px; margin-top:22px">Dr. Tabah<br />Sazwan Othman</div>
-          <div id="e-rule" class="rule"></div>
-          <div id="e-c" class="sub" style="margin-top:28px; font-size:30px">Doktor Falsafah<br />(Pentadbiran Perniagaan)</div>
-          <div id="e-d" class="sub" style="margin-top:16px; font-size:28px; color:var(--gold); letter-spacing:0.12em">UPTM · KONVOKESYEN KE-04</div>
+        <div style="position:absolute; left:120px; width:680px; top:780px; text-align:center">
+          <div id="e-a" class="kicker" style="font-size:28px; color:#fff">Tahniah</div>
+          <div id="e-b" class="name" style="font-size:70px; margin-top:26px">Dr. Tabah<br />Sazwan Othman</div>
+          <div id="e-c" class="sub" style="margin-top:26px; font-size:28px; letter-spacing:0.16em">UPTM · KONVOKESYEN KE-04</div>
         </div>
       </div>
 
-      <div id="leak" aria-hidden="true" data-layout-ignore><div class="leak-l leak-amber"></div><div class="leak-l leak-gold"></div></div>
+      <div id="st1" class="streak" data-layout-ignore><div class="bar" style="top:22%; height:90px; background:linear-gradient(90deg,transparent,#fff 45%,#ffe2b0 55%,transparent)"></div><div class="bar" style="top:31%; height:26px; background:linear-gradient(90deg,transparent,#fff 50%,transparent)"></div><div class="bar" style="top:60%; height:60px; background:linear-gradient(90deg,transparent,#bfe8ff 50%,transparent)"></div></div>
+      <div id="st2" class="streak" data-layout-ignore><div class="bar" style="top:35%; height:140px; background:linear-gradient(90deg,transparent,#fff 45%,#ffd49a 55%,transparent)"></div><div class="bar" style="top:47%; height:40px; background:linear-gradient(90deg,transparent,#fff 50%,transparent)"></div><div class="bar" style="top:55%; height:90px; background:linear-gradient(90deg,transparent,#9fe0ff 50%,transparent)"></div><div class="bar" style="top:70%; height:30px; background:linear-gradient(90deg,transparent,#fff 50%,transparent)"></div></div>
       <div id="fl1" class="flash" data-layout-ignore></div>
       <div id="fl2" class="flash" data-layout-ignore></div>
       <div id="fl3" class="flash" data-layout-ignore></div>
       <div id="fl4" class="flash" data-layout-ignore></div>
-      <div id="fade-out" data-layout-ignore></div>
 
       <!-- ================= CAPTIONS ================= -->
       <div id="captions" data-track-kind="captions">
