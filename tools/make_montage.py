@@ -1,6 +1,7 @@
 """Music-only montage of the UPTM convocation clips, cut on the beat of the reference song.
 Style follows the user's reference (ref-2): black & white behind-the-scenes intro, colour from
-the build-up, 2-beat cuts, slow push-ins, flicker cuts at the start and end, no text.
+the build-up, 2-beat cuts, slow push-ins, flicker cuts at the start and end, no text. At Sazwan's
+award the music drops to a muffled bed so the hall's own sound (announcer, applause) is clear.
 
   python3 tools/make_montage.py preview 60   # 60 s (song extended on the beat)
   python3 tools/make_montage.py preview 48   # song's own length
@@ -91,6 +92,75 @@ STEADY = [
 OUTRO = ("1000035341", 40.0, 0.6)        # close-up smile, slow
 FLICK_OUT = [("1000035371", 12.5), ("1000035294", 41.0), ("1000035290", 50.5), ("1000035367", 2.5),
              ("1000035287", 44.5), ("1000035341", 40.5), ("1000035233", 1.5), ("1000035369", 1.0)]
+
+
+# Clear raw sound at Sazwan's award: music drops to a muffled bed, the hall audio comes through.
+RAW_AT = {60: 28.70, 48: 24.0}       # snapped to a beat
+RAW_V = [  # (offset, clip, src)  video, natural sound kept under it
+    (0.00, "1000035294", 13.05),     # stage, graduates lined up
+    (4.55, "1000035294", 61.80),     # big screen: scroll handed to Sazwan
+]
+RAW_A = [  # (offset, clip, src_in, src_out, gain)
+    (0.00, "1000035294", 13.05, 17.45, 1.0),   # "Penerima kedua ialah Ts. Sazwan bin Othman"
+    (4.55, "1000035294", 61.80, 67.30, 0.45),  # hall air / applause under the award
+    (4.75, "1000035294", 28.35, 31.50, 1.0),   # "Beliau telah berjaya menamatkan pengajian Doktor Falsafah"
+]
+RAW_LEN = 9.3
+
+
+def raw_window(v, bt):
+    rs = snap(RAW_AT[v], bt)
+    return rs, snap(rs + RAW_LEN, bt)
+
+
+def insert_raw(shots, rs, re):
+    out = []
+    for s in shots:
+        if s["t1"] <= rs or s["t0"] >= re:
+            out.append(s)
+            continue
+        if s["t0"] < rs:
+            out.append(dict(s, t1=rs))
+        if s["t1"] > re:
+            out.append(dict(s, t0=re, src=s.get("src", 0) + (re - s["t0"]) * s.get("speed", 1.0)))
+    raw = []
+    for k, (o, c, src) in enumerate(RAW_V):
+        t1 = rs + RAW_V[k + 1][0] if k + 1 < len(RAW_V) else re
+        raw.append(dict(t0=rs + o, t1=t1, clip=c, src=src, speed=1.0, bw=False, push=True))
+    return sorted(out + raw, key=lambda s: s["t0"])
+
+
+def load_mono(n, a, b):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", clip(n),
+                        "-ac", "1", "-ar", str(SR), "-af", "highpass=f=90", "-f", "f32le", "-"],
+                       capture_output=True, check=True).stdout
+    x = np.frombuffer(r, np.float32).astype(np.float64)
+    k = int(0.03 * SR)
+    x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k)
+    return x
+
+
+def mix_raw(song, rs, re):
+    N = len(song)
+    t = np.arange(N) / SR
+    # muffled copy of the song
+    X = np.fft.rfft(song, axis=0)
+    f = np.fft.rfftfreq(N, 1 / SR)[:, None]
+    lp = np.fft.irfft(X / np.sqrt(1 + (f / 600) ** 4), N, axis=0)
+    inside = np.interp(t, [0, rs - 0.25, rs, re - 0.3, re, t[-1] + 1], [0, 0, 1, 1, 0, 0])[:, None]
+    music = song * (1 - inside) + lp * 0.30 * inside
+    rms_song = np.sqrt(np.mean(song[int(rs * SR) - SR * 4:int(rs * SR)] ** 2))
+    voice = np.zeros(N)
+    ref = None
+    for o, c, a, b, g in RAW_A:
+        x = load_mono(c, a, b)
+        r = np.sqrt(np.mean(x ** 2)) + 1e-9
+        ref = ref or r
+        x = x * (rms_song * 1.1 / ref) * g
+        i = int((rs + o) * SR)
+        x = x[: N - i]
+        voice[i:i + len(x)] += x
+    return music + voice[:, None]
 
 
 def snap(t, bt):
@@ -207,12 +277,16 @@ def main():
     song[-fo:] *= np.linspace(1, 0, fo)[:, None]
     bt = beats(song)
     shots = plan(v, bt)
+    rs, re = raw_window(v, bt)
+    shots = insert_raw(shots, rs, re)
+    song = mix_raw(song, rs, re)
     tag = f"m{v}_{W}"
     body = render(shots, W, H, tag)
     wav = f"{WORK}/{tag}.wav"
     raw = f"{WORK}/{tag}.f32"
     song.astype(np.float32).tofile(raw)
-    run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw, "-c:a", "pcm_s16le", wav])
+    run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw,
+         "-af", "alimiter=limit=0.89:level=false", "-c:a", "pcm_s16le", wav])
     out_dir = os.path.join(PROJ, "output")
     os.makedirs(out_dir, exist_ok=True)
     name = f"montage-{v}s-preview.mp4" if mode == "preview" else f"montage-{v}s-final-1080x1920.mp4"
