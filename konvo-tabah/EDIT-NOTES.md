@@ -1,7 +1,7 @@
 # Konvokesyen ke-04 UPTM — Dr. Tabah Sazwan Othman (Draf 1, HyperFrames)
 
 Format: menegak 1080×1920, 30 fps, ±57 s (TikTok / Reels / Shorts).
-Gaya rujukan: cinematic, gred warm-muted, potongan pantas 1–2 s, whip + motion blur, flash pada momen besar.
+Gaya rujukan: cinematic, gred teal-gold filem (shadow teal, highlight / kulit hangat, ungu panggung dikawal, vignette + grain), potongan pantas 1–2 s, whip + motion blur, flash pada momen besar.
 
 ## Transkrip (bahagian yang digunakan)
 
