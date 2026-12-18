@@ -1,0 +1,6 @@
+renders/
+.hyperframes/
+node_modules/
+assets/clips/
+assets/ref-audio.wav
+assets/fonts/

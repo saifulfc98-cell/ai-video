@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Color Emoji"; src: url("assets/fonts/NotoColorEmoji.ttf"); }
+      :root {
+        --ground: #000;
+        --ink: #ffffff;
+        --pov: #ff3b6b;
+        --rec: #ff2d2d;
+        --font-display: "Liberation Sans", "Arial", "Noto Color Emoji", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden; background: var(--ground);
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); }
+
+      /* footage */
+      video.clip { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; transform-origin: 50% 45%; }
+
+      /* flash between beats */
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 5; pointer-events: none; }
+      #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 60; }
+
+      /* camcorder viewfinder (theme: "orang rakam") */
+      #vf { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+      .corner { position: absolute; width: 90px; height: 90px; border: 0 solid rgba(255,255,255,0.92); filter: drop-shadow(0 0 4px rgba(0,0,0,0.6)); }
+      .tl { top: 240px; left: 50px; border-top-width: 7px; border-left-width: 7px; }
+      .tr { top: 240px; right: 50px; border-top-width: 7px; border-right-width: 7px; }
+      .bl { bottom: 380px; left: 50px; border-bottom-width: 7px; border-left-width: 7px; }
+      .br { bottom: 380px; right: 50px; border-bottom-width: 7px; border-right-width: 7px; }
+      #rec { position: absolute; top: 270px; left: 110px; background: rgba(0,0,0,0.55); padding: 6px 20px; border-radius: 14px; display: flex; align-items: center; gap: 16px;
+             color: #fff; font-weight: 700; font-size: 46px; letter-spacing: 0.04em; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+      #recdot { width: 30px; height: 30px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 12px rgba(255,45,45,0.9); }
+      #stopsq { width: 28px; height: 28px; background: #fff; display: none; }
+      #tc { position: absolute; top: 270px; right: 150px; background: rgba(0,0,0,0.55); padding: 8px 20px; border-radius: 14px; color: #fff; font-weight: 700; font-size: 40px;
+            font-variant-numeric: tabular-nums; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+
+      /* POV caption: style from the reference (pink POV, white line with black outline, lower third) */
+      #pov { position: absolute; left: 110px; right: 130px; top: 1120px; z-index: 20; text-align: center; transform-origin: 50% 50%; }
+      #pov .tag { display: inline-block; font-size: 92px; font-weight: 700; color: var(--pov);
+                  -webkit-text-stroke: 5px #fff; paint-order: stroke fill; letter-spacing: 0.02em; filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 6px rgba(0,0,0,0.8)); }
+      #pov .line { margin-top: 6px; font-size: 50px; white-space: nowrap; font-weight: 700; color: #fff;
+                   -webkit-text-stroke: 7px #000; paint-order: stroke fill; letter-spacing: 0.01em; }
+      #pov .w { display: inline-block; }
+
+      /* reaction stickers */
+      .stk { position: absolute; z-index: 30; left: 50%; top: 400px;
+             background: #fff; color: #111; font-weight: 700; font-size: 58px; padding: 18px 38px; border-radius: 26px;
+             border: 6px solid #111; box-shadow: 10px 10px 0 #111; white-space: nowrap; opacity: 0; }
+      .stk.pink { background: var(--pov); color: #fff; }
+      .stk.yellow { background: #ffd400; }
+      .stk.big { font-size: 64px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.5" data-width="1080" data-height="1920">
+
+      <!-- ===== FOOTAGE (EDL; muted, original audio only has crew cues) ===== -->
+      <!-- S1 HOOK: two staff grinning straight at camera -->
+      <video id="s1"  class="clip" src="assets/clips/748a37b0.mp4" data-start="0" data-duration="1.3" data-media-start="1.8"  muted playsinline data-track-index="0"></video>
+      <!-- S2 pretending to be busy stocking the shelf -->
+      <video id="s2"  class="clip" src="assets/clips/884ea205.mp4" data-start="1.3" data-duration="2.17"   data-media-start="3.0"  muted playsinline data-track-index="0"></video>
+      <!-- S3 notices the camera, turns and poses (cuts the crew's "boleh?") -->
+      <video id="s3"  class="clip" src="assets/clips/884ea205.mp4" data-start="3.47" data-duration="1.31" data-media-start="6.5"  muted playsinline data-track-index="0"></video>
+      <!-- S4 snapping a photo of the shelf -->
+      <video id="s4"  class="clip" src="assets/clips/6446cd56.mp4" data-start="4.78" data-duration="1.73" data-media-start="3.2"  muted playsinline data-track-index="0"></video>
+      <!-- S5 double thumbs up (repetitive shelf fixing 5–9.5s removed) -->
+      <video id="s5"  class="clip" src="assets/clips/6446cd56.mp4" data-start="6.51" data-duration="2.61" data-media-start="9.6"  muted playsinline data-track-index="0"></video>
+      <!-- S6 Hot Wheels close-up -->
+      <video id="s6"  class="clip" src="assets/clips/673c7589.mp4" data-start="9.12" data-duration="1.3" data-media-start="0.3"  muted playsinline data-track-index="0"></video>
+      <!-- S7 pops up behind the boxes -->
+      <video id="s7"  class="clip" src="assets/clips/673c7589.mp4" data-start="10.42" data-duration="0.87"   data-media-start="4.0"  muted playsinline data-track-index="0"></video>
+      <!-- S8 holds the chocolate bar up like an ad -->
+      <video id="s8"  class="clip" src="assets/clips/673c7589.mp4" data-start="11.29" data-duration="2.61" data-media-start="7.5"  muted playsinline data-track-index="0"></video>
+      <!-- S9 rises from behind the shelf -->
+      <video id="s9"  class="clip" src="assets/clips/59c85430.mp4" data-start="13.9" data-duration="0.87"   data-media-start="1.0"  muted playsinline data-track-index="0"></video>
+      <!-- S10 peace signs (2–4s repeat removed) -->
+      <video id="s10" class="clip" src="assets/clips/59c85430.mp4" data-start="14.77" data-duration="2.17"   data-media-start="4.0"  muted playsinline data-track-index="0"></video>
+      <!-- S11 peeks from behind the bread, looks away -->
+      <video id="s11" class="clip" src="assets/clips/c20c3399.mp4" data-start="16.94" data-duration="1.73" data-media-start="0.8"  muted playsinline data-track-index="0"></video>
+      <!-- S12 big smile -->
+      <video id="s12" class="clip" src="assets/clips/748a37b0.mp4" data-start="18.67" data-duration="1.31" data-media-start="0.2"  muted playsinline data-track-index="0"></video>
+      <!-- S13 they duck away: the end -->
+      <video id="s13" class="clip" src="assets/clips/748a37b0.mp4" data-start="19.98" data-duration="1.52" data-media-start="3.38" muted playsinline data-track-index="0"></video>
+
+      <div id="flash"></div>
+
+      <!-- ===== VIEWFINDER ===== -->
+      <div id="vf">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div id="rec"><div id="recdot"></div><div id="stopsq"></div><span id="rectxt">REC</span></div>
+        <div id="tc">00:00:00</div>
+      </div>
+
+      <!-- ===== POV CAPTION ===== -->
+      <div id="pov">
+        <div class="tag">POV</div>
+        <div class="line"><span class="w">BILA</span> <span class="w">LAMA</span> <span class="w">TAKDE</span> <span class="w">ORANG</span> <span class="w">RAKAM2</span></div>
+      </div>
+
+      <!-- ===== STICKERS ===== -->
+      <div id="k1"  class="stk">buat-buat sibuk 😌</div>
+      <div id="k2"  class="stk pink big">EH... ADA ORANG RAKAM 👀</div>
+      <div id="k3"  class="stk">aesthetic sikit 📸</div>
+      <div id="k4"  class="stk yellow big">POSE WAJIB 👍👍</div>
+      <div id="k5"  class="stk">product placement 🏎️</div>
+      <div id="k6"  class="stk pink big">CILUKBA! 😜</div>
+      <div id="k7"  class="stk yellow">iklan percuma 🍫</div>
+      <div id="k8"  class="stk">peace no war ✌️</div>
+      <div id="k9"  class="stk">malu-malu kucing 🙈</div>
+      <div id="k10" class="stk yellow">senyum 😁</div>
+      <div id="k11" class="stk pink big">DAH, DAH... CUKUP 🤣</div>
+
+      <div id="fade" data-layout-allow-occlusion></div>
+
+      <!-- ===== AUDIO ===== -->
+      <!-- music + SFX taken from the style-reference video; its end hit (ref 40.2 s) lands on the STOP beat -->
+      <audio id="music" src="assets/ref-audio.wav" data-start="0" data-duration="21.5" data-media-start="20.15" data-volume="0.85" data-fade-out="0.3" data-track-index="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const END = 21.5;
+
+      // --- footage: gentle push-in on every shot, punch zooms on the reaction beats
+      // cut points sit on the reference track's beat grid (≈138 BPM, 0.434 s a beat)
+      const CUTS = [0, 1.30, 3.47, 4.78, 6.51, 9.12, 10.42, 11.29, 13.90, 14.77, 16.94, 18.67, 19.98, 21.5];
+      const shots = CUTS.slice(0, -1).map((c, i) => ["#s" + (i + 1), c, CUTS[i + 1] - c]);
+      shots.forEach(([id, s, d]) => tl.fromTo(id, { scale: 1.0 }, { scale: 1.07, duration: d, ease: "none" }, s));
+      const punch = (id, at, amt = 1.22) =>
+        tl.fromTo(id, { scale: amt }, { scale: 1.05, duration: 0.35, ease: "power3.out", immediateRender: false }, at);
+      punch("#s1", 0, 1.3);
+      punch("#s3", 3.47);
+      punch("#s5", 6.51);
+      punch("#s7", 10.42);
+      punch("#s9", 13.90, 1.25);
+      punch("#s12", 18.67, 1.18);
+      // Hot Wheels: quick whip-in
+      tl.fromTo("#s6", { xPercent: 18, filter: "blur(10px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.25, ease: "power2.out", immediateRender: false }, 9.12);
+
+      // --- white flashes on the big beats (and the two camera shutters)
+      [3.47, 5.64, 6.51, 10.42, 12.6, 13.90].forEach((t) =>
+        tl.fromTo("#flash", { opacity: 0.75 }, { opacity: 0, duration: 0.18, ease: "power1.out", immediateRender: false }, t));
+
+      // --- viewfinder: boots on in the hook, REC dot blinks, timecode runs, STOP at the end
+      tl.from(".corner", { scale: 1.6, opacity: 0, duration: 0.3, ease: "power3.out", stagger: 0.04 }, 0);
+      tl.from("#rec, #tc", { opacity: 0, duration: 0.2 }, 0.05);
+      tl.to("#recdot", { opacity: 0.15, duration: 0.5, ease: "steps(1)", repeat: 38, yoyo: true }, 0);
+      const clock = { t: 0 };
+      const pad = (n) => String(n).padStart(2, "0");
+      tl.to(clock, {
+        t: 19.98, duration: 19.98, ease: "none",
+        onUpdate: () => {
+          const f = Math.floor((clock.t % 1) * 30), s = Math.floor(clock.t);
+          document.getElementById("tc").textContent = `00:${pad(s)}:${pad(f)}`;
+        },
+      }, 0);
+      tl.set("#recdot", { display: "none" }, 19.98);
+      tl.set("#stopsq", { display: "block" }, 19.98);
+      tl.set("#rectxt", { textContent: "STOP" }, 19.98);
+      tl.to("#vf", { x: 10, duration: 0.05, repeat: 5, yoyo: true, ease: "none" }, 19.98);
+
+      // --- POV caption: slams in big for the hook, then settles into the reference position
+      tl.fromTo("#pov .tag", { scale: 3.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 0.1);
+      tl.fromTo("#pov .w", { y: 40, opacity: 0, scale: 0.6 }, { y: 0, opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.5)", stagger: 0.1 }, 0.3);
+      tl.fromTo("#pov", { scale: 1.22, y: 60 }, { scale: 1, y: 0, duration: 0.35, ease: "power3.inOut", immediateRender: false }, 0.95);
+      tl.set("#pov", { scale: 1.22, y: 60 }, 0);
+
+      // --- stickers: pop in, wiggle once, pop out
+      const stickers = [
+        ["#k1", 1.40, 3.40, -4], ["#k2", 3.52, 4.72, 3], ["#k3", 4.85, 6.45, -3], ["#k4", 6.56, 9.05, 4],
+        ["#k5", 9.17, 10.40, -3], ["#k6", 10.45, 11.27, 5], ["#k7", 11.40, 13.85, -4], ["#k8", 14.85, 16.90, 3],
+        ["#k9", 17.0, 18.62, -4], ["#k10", 18.72, 19.40, 3], ["#k11", 19.45, 99, -3],
+      ];
+      stickers.forEach(([id, a, b, rot]) => {
+        tl.fromTo(id, { scale: 0, opacity: 0, rotation: rot * 4, xPercent: -50 },
+          { scale: 1, opacity: 1, rotation: rot, xPercent: -50, duration: 0.3, ease: "back.out(2.6)" }, a);
+        tl.to(id, { rotation: -rot, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, a + 0.45);
+        if (b < END) tl.to(id, { scale: 0, opacity: 0, duration: 0.14, ease: "power2.in" }, b - 0.14);
+      });
+
+      // --- out
+      tl.to("#fade", { opacity: 1, duration: 0.3, ease: "power1.in" }, END - 0.3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
