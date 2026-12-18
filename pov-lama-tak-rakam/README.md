@@ -56,11 +56,13 @@ Render final (selepas preview diluluskan):
 cd pov-lama-tak-rakam/hyperframes && npx hyperframes render -q delivery -o renders/final.mp4
 ```
 
-## Versi B (`hyperframes/versi-b.html`, 21.6 s)
+## Versi B (`hyperframes/versi-b.html`, 17.3 s)
 
-Lebih bersih dan lebih dekat dengan video rujukan: hanya footage dan caption POV (tiada bingkai REC atau sticker). Setiap potongan ada zoom kecil ikut beat. Hook: staf buat peace terus ke kamera. Penutup: freeze-frame dua staf, dengan flash dan gegaran tepat pada hentakan terakhir lagu (audio rujukan dari 19.2 s).
+Lebih bersih dan lebih dekat dengan video rujukan: hanya footage dan caption POV (tiada bingkai REC atau sticker). Caption huruf kecil, dua baris: "pov / bila rasa macam dah lama / takde orang rakam rakam".
 
-Urutan: peace ke kamera → susun rak → pusing & pose → ambil gambar → thumbs up → Hot Wheels → cilukba belakang kotak → tayang coklat → naik dari belakang rak → intai belakang roti → senyum → dua staf sengih → menyorok → freeze.
+Lagu: bahagian chorus, mula pada lirik "Ternyata kejujuran salah dikasihkan" (audio rujukan dari 23.65 s) hingga hentakan akhir. Setiap potongan jatuh pada beat (0.434 s), dengan zoom kecil. Penutup: freeze-frame dua staf, dengan flash, gegaran dan warna pudar tepat pada hentakan (16.55 s).
+
+Urutan: peace ke kamera (hook) → susun rak → pusing & pose → thumbs up → Hot Wheels → cilukba belakang kotak → tayang coklat → naik dari belakang rak → intai belakang roti → dua staf sengih → menyorok → freeze.
 
 - `preview-draf-b.mp4`: preview draf versi B
-- Render final: `npx hyperframes render -c versi-b.html -q delivery -o renders/final-b.mp4` (perlukan `assets/freeze-748a.jpg`, dijana dengan `ffmpeg -ss 2.6 -i assets/clips/748a37b0.mp4 -frames:v 1 assets/freeze-748a.jpg`)
+- Render final: `npx hyperframes render -c versi-b.html -q delivery -o renders/final-b.mp4`
