@@ -64,5 +64,6 @@ Lagu: bahagian chorus, mula pada lirik "Ternyata kejujuran salah dikasihkan" (au
 
 Urutan: peace ke kamera (hook) → susun rak → pusing & pose → thumbs up → Hot Wheels → cilukba belakang kotak → tayang coklat → naik dari belakang rak → intai belakang roti → dua staf sengih → menyorok → freeze.
 
+- `pov-rakam-rakam-final.mp4`: **video final** (1080×1920, 30 fps)
 - `preview-draf-b.mp4`: preview draf versi B
 - Render final: `npx hyperframes render -c versi-b.html -q delivery -o renders/final-b.mp4`
