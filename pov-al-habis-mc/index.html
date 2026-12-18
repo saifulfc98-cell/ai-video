@@ -1,0 +1,167 @@
+<!doctype html>
+<html
+  lang="ms"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"hook1","type":"string","label":"Hook baris 1","default":"POV: AL dah habis..."},
+    {"id":"hook2","type":"string","label":"Hook baris 2","default":"MC je ada lagi"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      /* Untimed wrappers carry the punch-ins; the <video> inside is what is timed. */
+      .cam {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 35%;
+      }
+      .cam video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      #flash {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        opacity: 0;
+        z-index: 40;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="21.4"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- EDL (all footage muted: video ni takde bunyi)
+           A 0.0-2.8   clip2 kira jari (hook)
+           B 2.8-4.4   clip2 pandang jauh, fikir
+           C 4.4-6.4   clip1 capai pam (idea)
+           D 6.4-9.8   clip3 isi tin, 1.2x, toleh kamera
+           E 9.8-11.8  clip5 duduk, tengok kiri kanan
+           F 11.8-13.3 clip5 buka tin
+           G 13.3-16.7 clip5 minum
+           H 16.7-18.7 clip5 pandang kamera -> MC LULUS
+           I 18.7-21.4 clip4 blooper gelak -->
+      <div class="cam" id="cam-a">
+        <video id="v-a" class="clip" src="assets/footage/clip2.mp4" muted playsinline
+          data-start="0" data-duration="2.8" data-media-start="0.2" data-track-index="0"></video>
+      </div>
+      <div class="cam" id="cam-b">
+        <video id="v-b" class="clip" src="assets/footage/clip2.mp4" muted playsinline
+          data-start="2.8" data-duration="1.6" data-media-start="7.6" data-track-index="0"></video>
+      </div>
+      <div class="cam" id="cam-c">
+        <video id="v-c" class="clip" src="assets/footage/clip1.mp4" muted playsinline
+          data-start="4.4" data-duration="2" data-media-start="7.5" data-track-index="0"></video>
+      </div>
+      <div class="cam" id="cam-d">
+        <video id="v-d" class="clip" src="assets/footage/clip3.mp4" muted playsinline
+          data-start="6.4" data-duration="3.4" data-media-start="1.4" data-playback-rate="1.2" data-track-index="0"></video>
+      </div>
+      <div class="cam" id="cam-e">
+        <video id="v-e" class="clip" src="assets/footage/clip5.mp4" muted playsinline
+          data-start="9.8" data-duration="2" data-media-start="0.4" data-track-index="0"></video>
+      </div>
+      <div class="cam" id="cam-f">
+        <video id="v-f" class="clip" src="assets/footage/clip5.mp4" muted playsinline
+          data-start="11.8" data-duration="1.5" data-media-start="5.3" data-track-index="0"></video>
+      </div>
+      <div class="cam" id="cam-g">
+        <video id="v-g" class="clip" src="assets/footage/clip5.mp4" muted playsinline
+          data-start="13.3" data-duration="3.4" data-media-start="6.9" data-track-index="0"></video>
+      </div>
+      <div class="cam" id="cam-h">
+        <video id="v-h" class="clip" src="assets/footage/clip5.mp4" muted playsinline
+          data-start="16.7" data-duration="2" data-media-start="12.7" data-track-index="0"></video>
+      </div>
+      <div class="cam" id="cam-i">
+        <video id="v-i" class="clip" src="assets/footage/clip4.mp4" muted playsinline
+          data-start="18.7" data-duration="2.7" data-media-start="2" data-track-index="0"></video>
+      </div>
+
+      <div id="flash"></div>
+
+      <div
+        id="overlays"
+        data-composition-id="overlays"
+        data-composition-src="compositions/overlays.html"
+        data-start="0"
+        data-duration="21.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 50"
+      ></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const set = (sel, v, t) => tl.set(sel, v, t);
+
+      // A: hard punch-in when "MC je ada lagi" lands
+      set("#cam-a", { scale: 1, x: 0, y: 0 }, 0);
+      tl.to("#cam-a", { scale: 1.16, x: 40, y: 60, duration: 0.25, ease: "expo.out" }, 0.6);
+
+      // B: tight on the face, thinking
+      set("#cam-b", { scale: 1.22, x: 60, y: 120 }, 2.8);
+
+      // C: white flash on the idea, then wide
+      set("#cam-c", { scale: 1.1, x: 0, y: -40 }, 4.4);
+      set("#flash", { opacity: 0 }, 0);
+      tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 4.4);
+      tl.to("#cam-c", { scale: 1.32, x: -120, y: 120, duration: 0.3, ease: "expo.out" }, 5.4);
+
+      // D: filling, punch in on the glance back to camera (~8.55 s)
+      set("#cam-d", { scale: 1, x: 0, y: 0 }, 6.4);
+      tl.to("#cam-d", { scale: 1.3, x: -150, y: 190, duration: 0.22, ease: "expo.out" }, 8.5);
+
+      // E/F: suspicious look, opening the can
+      set("#cam-e", { scale: 1.08, x: 0, y: 0 }, 9.8);
+      set("#cam-f", { scale: 1.15, x: 0, y: -60 }, 11.8);
+
+      // G: the drink: punch-in on the first gulp
+      set("#cam-g", { scale: 1, x: 0, y: 0 }, 13.3);
+      tl.to("#cam-g", { scale: 1.28, x: 120, y: 175, duration: 0.22, ease: "expo.out" }, 13.9);
+
+      // H: deadpan to camera
+      set("#cam-h", { scale: 1.25, x: -40, y: 150 }, 16.7);
+
+      // I: blooper, slight shake-free hold
+      set("#cam-i", { scale: 1.05, x: 0, y: 0 }, 18.7);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
