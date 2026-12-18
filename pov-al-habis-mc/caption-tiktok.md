@@ -11,4 +11,4 @@
 **Pin komen:** Korang punya baki AL tinggal berapa hari? 👇😂
 
 > Letak "lakonan semata-mata, jangan tiru" dalam caption atau pin komen: minum minyak boleh membunuh.
-> Kalau maksud "MC" dalam video ni ialah datang bulan dan bukan cuti sakit, guna caption C sahaja dan buang #CutiSakit.
+> Kalau maksud "MC" dalam video ni ialah datang bulan dan bukan cuti sakit, guna caption C tanpa "Esok MC lulus ✅" dan buang #CutiSakit.
