@@ -58,7 +58,7 @@ cd pov-lama-tak-rakam/hyperframes && npx hyperframes render -q delivery -o rende
 
 ## Versi B (`hyperframes/versi-b.html`, 17.3 s)
 
-Lebih bersih dan lebih dekat dengan video rujukan: hanya footage dan caption POV (tiada bingkai REC atau sticker). Caption huruf kecil, dua baris: "pov / bila rasa macam dah lama / takde orang rakam rakam".
+Lebih bersih dan lebih dekat dengan video rujukan: hanya footage dan caption POV (tiada bingkai REC atau sticker). Caption huruf kecil, dua baris: "pov / bila rasa macam dah lama / takde orang rakam rakam" (saiz 100/60 px). Dari syot dua staf hingga hujung, caption naik ke atas kepala supaya tak tutup muka.
 
 Lagu: bahagian chorus, mula pada lirik "Ternyata kejujuran salah dikasihkan" (audio rujukan dari 23.65 s) hingga hentakan akhir. Setiap potongan jatuh pada beat (0.434 s), dengan zoom kecil. Penutup: freeze-frame dua staf, dengan flash, gegaran dan warna pudar tepat pada hentakan (16.55 s).
 

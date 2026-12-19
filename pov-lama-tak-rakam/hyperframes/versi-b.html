@@ -13,11 +13,11 @@
       .clip.shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; transform-origin: 50% 45%; }
       #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 5; pointer-events: none; }
       #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 60; }
-      #pov { position: absolute; left: 110px; right: 130px; top: 1090px; z-index: 20; text-align: center; }
-      #pov .tag { display: inline-block; font-size: 84px; font-weight: 700; color: var(--pov);
+      #pov { position: absolute; left: 100px; right: 120px; top: 1050px; z-index: 20; text-align: center; }
+      #pov .tag { display: inline-block; font-size: 100px; font-weight: 700; color: var(--pov);
                   -webkit-text-stroke: 5px #fff; paint-order: stroke fill;
                   filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 6px rgba(0,0,0,0.8)); }
-      #pov .line { margin-top: 2px; line-height: 1.12; font-size: 50px; font-weight: 700; color: #fff; white-space: nowrap;
+      #pov .line { margin-top: 2px; line-height: 1.12; font-size: 60px; font-weight: 700; color: #fff; white-space: nowrap;
                    -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
     </style>
   </head>
@@ -91,6 +91,9 @@
 
       // POV caption: on from frame 1 (as in the reference), small pop on the hook
       tl.fromTo("#pov", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 0.05);
+
+      // faces fill the middle of the frame from the two-staff shot onward: lift the caption above their heads
+      tl.to("#pov", { y: -560, duration: 0.25, ease: "power3.inOut" }, CUTS[9] - 0.05);
 
       tl.to("#fade", { opacity: 1, duration: 0.25, ease: "power1.in" }, END - 0.25);
 
