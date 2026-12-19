@@ -18,3 +18,23 @@ Singgah la kedai kami, staf pun mesra kamera 👋📸
 
 ## Teks pin komen
 Tag kawan sekerja yang paling pantang nampak kamera 📸😂
+
+## Pilihan lain (set 2)
+
+**D: Relatable**
+Bila kau dah lama jadi background je, tiba-tiba ada orang rakam 🥹📸 terus keluar semua pose simpanan 😂
+
+**E: Dialog**
+"Eh kau rakam ke?" 
+"Tak la"
+Dia: ✌️👍😁🙈 🤣
+
+**F: Kerja vs kamera**
+Kerja: 10% 📦
+Posing bila nampak kamera: 90% 📸✨
+
+**G: Sebaris**
+Pantang nampak lensa 😌📸
+
+**H: Soalan untuk komen**
+Korang jenis yang lari bila kena rakam, atau terus posing macam kami? 😂👇
