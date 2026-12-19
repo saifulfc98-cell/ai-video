@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      /* Versi B: clean, close to the reference: footage + POV caption only, beat cuts, freeze-frame ending */
+      :root { --ground: #000; --pov: #ff3b6b; --font-display: "Liberation Sans", "Arial", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); }
+      .clip.shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; transform-origin: 50% 45%; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 5; pointer-events: none; }
+      #fade { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 60; }
+      #pov { position: absolute; left: 110px; right: 130px; top: 1090px; z-index: 20; text-align: center; }
+      #pov .tag { display: inline-block; font-size: 84px; font-weight: 700; color: var(--pov);
+                  -webkit-text-stroke: 5px #fff; paint-order: stroke fill;
+                  filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 6px rgba(0,0,0,0.8)); }
+      #pov .line { margin-top: 2px; line-height: 1.12; font-size: 50px; font-weight: 700; color: #fff; white-space: nowrap;
+                   -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="versi-b" data-start="0" data-duration="17.3" data-width="1080" data-height="1920">
+      <!-- chorus cut: music starts at "Ternyata kejujuran" (ref 23.65 s); cuts on its beat grid, 0.4343 s a beat -->
+      <!-- B1 HOOK: peace sign straight into camera -->
+      <video id="b1" class="clip shot" src="assets/clips/59c85430.mp4" data-start="0.0" data-duration="1.74" data-media-start="4.0" muted playsinline></video>
+      <!-- B2 busy stocking the shelf -->
+      <video id="b2" class="clip shot" src="assets/clips/884ea205.mp4" data-start="1.74" data-duration="1.3" data-media-start="3.0" muted playsinline></video>
+      <!-- B3 notices the camera, turns and poses -->
+      <video id="b3" class="clip shot" src="assets/clips/884ea205.mp4" data-start="3.04" data-duration="1.3" data-media-start="6.6" muted playsinline></video>
+      <!-- B4 double thumbs up -->
+      <video id="b4" class="clip shot" src="assets/clips/6446cd56.mp4" data-start="4.34" data-duration="1.74" data-media-start="9.8" muted playsinline></video>
+      <!-- B5 Hot Wheels whip -->
+      <video id="b5" class="clip shot" src="assets/clips/673c7589.mp4" data-start="6.08" data-duration="0.87" data-media-start="0.3" muted playsinline></video>
+      <!-- B6 pops up behind the boxes -->
+      <video id="b6" class="clip shot" src="assets/clips/673c7589.mp4" data-start="6.95" data-duration="1.3" data-media-start="4.0" muted playsinline></video>
+      <!-- B7 chocolate bar like an ad -->
+      <video id="b7" class="clip shot" src="assets/clips/673c7589.mp4" data-start="8.25" data-duration="1.74" data-media-start="7.6" muted playsinline></video>
+      <!-- B8 rises from behind the shelf -->
+      <video id="b8" class="clip shot" src="assets/clips/59c85430.mp4" data-start="9.99" data-duration="1.3" data-media-start="1.0" muted playsinline></video>
+      <!-- B9 peeks from behind the bread -->
+      <video id="b9" class="clip shot" src="assets/clips/c20c3399.mp4" data-start="11.29" data-duration="1.3" data-media-start="0.8" muted playsinline></video>
+      <!-- B10 two staff grinning -->
+      <video id="b10" class="clip shot" src="assets/clips/748a37b0.mp4" data-start="12.59" data-duration="1.74" data-media-start="1.45" muted playsinline></video>
+      <!-- B11 they duck away -->
+      <video id="b11" class="clip shot" src="assets/clips/748a37b0.mp4" data-start="14.33" data-duration="1.74" data-media-start="3.19" muted playsinline></video>
+      <!-- freeze-frame ending on the song's final hit -->
+      <img id="b12" class="clip shot" src="assets/freeze-748a.jpg" data-start="16.07" data-duration="1.23" alt="" />
+
+      <div id="flash"></div>
+
+      <div id="pov">
+        <div class="tag">pov</div>
+        <div class="line">bila rasa macam dah lama</div>
+        <div class="line">takde orang rakam rakam</div>
+      </div>
+
+      <div id="fade" data-layout-allow-occlusion></div>
+      <!-- tanpa muzik: lagu ditambah dalam TikTok -->
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const END = 17.3;
+      const CUTS = [0.0, 1.74, 3.04, 4.34, 6.08, 6.95, 8.25, 9.99, 11.29, 12.59, 14.33, 16.07];
+
+      // every cut lands with a small beat punch, then a slow push-in
+      CUTS.forEach((c, i) => {
+        const id = "#b" + (i + 1);
+        const d = (CUTS[i + 1] ?? END) - c;
+        if (i < CUTS.length - 1) tl.fromTo(id, { scale: 1.12 }, { scale: 1.0, duration: 0.25, ease: "power3.out" }, c);
+        if (i > 0 && i < CUTS.length - 1) tl.to(id, { scale: 1.06, duration: Math.max(0.1, d - 0.25), ease: "none" }, c + 0.25);
+      });
+
+      // hook: punch in on her peace sign
+      tl.fromTo("#b1", { scale: 1.06 }, { scale: 1.2, duration: 0.3, ease: "power2.out", immediateRender: false }, 0.6);
+      tl.to("#b1", { scale: 1.05, duration: 0.5, ease: "power2.inOut" }, 1.2);
+
+      // Hot Wheels whip
+      tl.fromTo("#b5", { xPercent: 15, filter: "blur(10px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.22, ease: "power2.out", immediateRender: false }, 6.08);
+
+      // freeze-frame: flash + hit zoom + shake on the song's last hit
+      tl.fromTo("#flash", { opacity: 0.9 }, { opacity: 0, duration: 0.3, ease: "power1.out", immediateRender: false }, 16.07);
+      tl.fromTo("#b12", { scale: 1.0 }, { scale: 1.18, duration: 0.18, ease: "power4.out", immediateRender: false }, 16.55);
+      tl.to("#b12", { x: 14, duration: 0.04, repeat: 7, yoyo: true, ease: "none" }, 16.55);
+      tl.fromTo("#b12", { filter: "saturate(1)" }, { filter: "saturate(0.2) contrast(1.2)", duration: 0.2, immediateRender: false }, 16.55);
+
+      // POV caption: on from frame 1 (as in the reference), small pop on the hook
+      tl.fromTo("#pov", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 0.05);
+
+      tl.to("#fade", { opacity: 1, duration: 0.25, ease: "power1.in" }, END - 0.25);
+
+      window.__timelines["versi-b"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
